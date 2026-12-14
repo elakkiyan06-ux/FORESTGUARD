@@ -48,11 +48,23 @@ Tools Used
 Team Members
 
 Name| Roll Number| Role
+
+
 Elakkiyan Velusamy| 7376252IT155| Team Leader, Project Coordination and Integration
+
+
 Rakhavi C| 7376252IT294| AI/ML Development
+
+
 Madhuvaru N PS| 7376252IT235| Hardware Design and Implementation
+
+
 Siddhartha N N A| 7376252IT345| Embedded Systems and IoT
+
+
 Shruti D K| 7376252IT343| Website Development and UI/UX Design
+
+
 Kavin R A| 7376252IT214| Backend, Database and Testing
 
 How to Run
