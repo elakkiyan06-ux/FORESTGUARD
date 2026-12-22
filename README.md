@@ -31,11 +31,13 @@ FORESTGUARD is a web-based monitoring and early warning dashboard built for fore
 
 ## Team Members
 | Name | Roll Number | Role |
-|---------------|-------------|--------------------|
-| Elakkiyan | To be added | Team lead, full-stack & hardware integration |
-| Member Two | To be added | Backend & database |
-| Member Three | To be added | Frontend & UI design |
-| Member Four | To be added | Testing & documentation |
+|---------------------|-------------|---------------------------------------------------|
+| ELAKKIYAN VELUSAMY | To be added | Team lead, backend & system architecture |
+| RAKHAVI C | To be added | Frontend, dashboard & UI design |
+| MADHUVARUN PS | To be added | AI elephant detection & Raspberry Pi integration |
+| SIDDHARTHAN N A | To be added | Database design, REST APIs & security |
+| SHRUTI D K | To be added | Boundary map, analytics & testing |
+| KAVIN R A | To be added | Hardware setup, solar/power telemetry & docs |
 
 ## How to Run
 1. Clone the repository:
