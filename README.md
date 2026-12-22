@@ -1,121 +1,55 @@
-# FORESTGUARD — AI-Based Elephant Detection and Early Warning System
+# FORESTGUARD - AI-Based Elephant Detection and Early Warning System
 
-**Project ID:** `FTM_SM_03_03`  
-**Main Project ID:** `FTM_MP_03`
+## Problem Statement
+In forest-border villages and agricultural belts, residents and forest officers often lack real-time visibility when wild elephants cross boundary corridors in search of food and water. Existing monitoring depends heavily on manual patrolling, delayed phone calls, and fragmented incident logs, which leaves little time to issue early warnings and creates serious risks of crop loss, property damage, and human-wildlife encounters.
 
-FORESTGUARD is a clean, government-department monitoring and early warning dashboard built for forest officers to monitor solar-powered Raspberry Pi 5 elephant-detection units deployed along forest boundaries.
+## Description
+FORESTGUARD is a web-based monitoring and early warning dashboard built for forest officers and administrators to track solar-powered Raspberry Pi 5 camera detection units along forest boundaries. When an edge unit detects elephant movement via low-light computer vision and triggers local audio-visual deterrents (siren, speaker, and red LED warning lights), it reports telemetry, detection snapshots, and device health over a REST API to the Flask backend. Officers can monitor live unit status, inspect boundary hotspots on an interactive map, manage alerts and incidents, and export reports from one centralized portal.
 
----
+## Key Features
+- Role-based officer and administrator authentication (`/login`, `/logout`) using Werkzeug password hashing
+- Command dashboard with live KPI cards, 7-day elephant detection trend charts, and recent activity feed
+- Interactive forest boundary map displaying colour-coded unit markers (`Active`, `Elephant Detected`, `Maintenance`, `Offline`)
+- Live unit monitoring view with camera status, detection confidence overlays, bounding box snapshots, and an Admin Demo Simulator
+- Wildlife alert queue with severity badges, acknowledgment, officer assignment, and resolution tracking
+- Device telemetry table tracking Raspberry Pi 5 health, LiFePO4 battery voltage, MPPT solar charging, and warning actuator state
+- Searchable incident history and analytics reports with CSV export (`/reports/export/csv`) and print support
 
-## Features Implemented
+## Technologies Used
+- Frontend: HTML5, CSS3, JavaScript, Jinja2 Templates, Chart.js, Leaflet.js (OpenStreetMap)
+- Backend: Python 3.12, Flask 3.1.0, Werkzeug 3.1.3, Gunicorn
+- Database: SQLite (`database/forestguard.db`, auto-initialized and seeded on startup)
+- Authentication: Flask session-based role auth (`Forest Officer` and `Administrator`) + Device API key headers (`X-Device-ID`, `X-Device-Key`)
+- Hardware / Edge Integration: REST API endpoints (`/api/device/heartbeat`, `/api/device/status`, `/api/device/battery`, `/api/device/detection`, `/api/device/camera-feed`) for Raspberry Pi 5 + YOLOv8-Elephant units
 
-- **Role-Based Authentication (`/login`, `/logout`)** — Secure password hashing via Werkzeug, form validation, show/hide password toggle, and clearly labelled hackathon demo credentials.
-- **Command Dashboard (`/dashboard`)** — Six KPI cards, 7-day elephant detection trend chart (Chart.js), OpenStreetMap boundary preview (Leaflet.js), recent wildlife alerts, monitoring unit status, recent system activities, and Administrator Demo Mode simulator button.
-- **Live Monitoring (`/monitoring`)** — Monitoring unit selector, simulated live/offline camera feed with elephant detection bounding box, confidence percentage, timestamps, telemetry sidebar, detection snapshot modal, and Raspberry Pi 5 integration readiness.
-- **Forest Boundary Map (`/map`)** — Leaflet.js + OpenStreetMap with colour-coded markers (`Green` Active, `Red` Elephant Detected, `Yellow` Maintenance, `Grey` Offline), status filter, legend, and detailed popups.
-- **Wildlife Alert Management (`/alerts`)** — Searchable and filterable alert queue with snapshot thumbnails, severity/status badges, View Details, Acknowledge, Assign Officer, and Mark as Resolved actions.
-- **Device Management (`/devices`)** — Table-based telemetry for Raspberry Pi 5 units, LiFePO4 battery, MPPT solar charging, camera, connectivity, and read-only warning actuator status (siren, speaker, lights, beacon).
-- **Incident History (`/incidents`)** — Searchable, date/status-filterable, paginated archive with detail modal.
-- **Reports & Analytics (`/reports`)** — Daily, weekly, and monthly detection charts, top affected locations, resolved vs unresolved incidents, device availability, CSV download (`/reports/export/csv`), and print stylesheet.
-- **Settings (`/settings`)** — Account profile update, persistent notification and alert preferences, WhatsApp placeholder notice, Admin Demo Mode simulator, system information, and device configuration reference.
-- **In-App Notifications** — Unread badge count, live notification dropdown, mark single/all as read, and WhatsApp demo placeholder note.
+## Tools Used
+- Visual Studio Code / Antigravity IDE
+- Git and GitHub
+- Python `venv` and `pip`
+- Browser DevTools & REST API testing (`curl` / PowerShell)
+- Render / Gunicorn deployment configuration (`render.yaml`, `Procfile`)
 
----
+## Team Members
+| Name | Roll Number | Role |
+|---------------|-------------|--------------------|
+| Elakkiyan | To be added | Team lead, full-stack & hardware integration |
+| Member Two | To be added | Backend & database |
+| Member Three | To be added | Frontend & UI design |
+| Member Four | To be added | Testing & documentation |
 
-## Demo Credentials (Hackathon Demonstration)
-
-| Role | Email | Password |
-|------|-------|----------|
-| Forest Officer | `officer@forestguard.gov` | `Officer@2026` |
-| Administrator | `admin@forestguard.gov` | `Admin@2026` |
-
-> **Demo Mode Notice:** The application ships with realistic simulated data for **6 monitoring units** (4 active, 1 maintenance, 1 offline), detections, alerts, incidents, and notifications. No real WhatsApp messages are sent and no physical sirens are triggered remotely.
-
----
-
-## Installation & Execution
-
-```bash
-# 1. Navigate to the FORESTGUARD folder
-cd FORESTGUARD
-
-# 2. Create and activate a virtual environment
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS / Linux:
-source .venv/bin/activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the application
-python app.py
-```
-
-Open `http://127.0.0.1:5000/` in your browser. The SQLite database (`database/forestguard.db`) is automatically initialized and seeded on first startup.
-
----
-
-## Environment Variables (Optional)
-
-| Variable | Description |
-|----------|-------------|
-| `FORESTGUARD_SECRET_KEY` | Flask session secret key (override in production) |
-| `FORESTGUARD_DEMO_MODE` | `true` or `false` (defaults to `true`) |
-| `FORESTGUARD_DEMO_DEVICE_KEY` | Default API key seeded for demo Raspberry Pi units |
-| `FORESTGUARD_DB_PATH` | Custom SQLite database file path |
-
----
-
-## Hardware REST API (Raspberry Pi 5 Integration)
-
-Device endpoints use separate authentication from officer login via headers:
-- `X-Device-ID`: e.g., `FG-UNIT-001`
-- `X-Device-Key`: provisioned per-unit key (`fg-pi5-demo-token-2026` in demo seed)
-
-| Method | Endpoint | Purpose |
-|--------|----------|---------|
-| `POST` | `/api/device/heartbeat` | Update unit connectivity heartbeat |
-| `POST` | `/api/device/status` | Full hardware & actuator telemetry snapshot |
-| `POST` | `/api/device/battery` | Lightweight LiFePO4 & solar charge update |
-| `POST` | `/api/device/detection` | Ingest elephant detection event + optional image upload |
-| `POST` | `/api/device/camera-feed` | Update camera stream status metadata |
-
----
-
-## Folder Structure
-
-```text
-FORESTGUARD/
-├── app.py
-├── config.py
-├── requirements.txt
-├── README.md
-├── database/
-│   ├── __init__.py
-│   ├── db.py
-│   └── forestguard.db       # Created automatically on startup
-├── routes/
-│   ├── __init__.py
-│   ├── auth.py
-│   ├── views.py
-│   └── api.py
-├── templates/
-│   ├── base.html
-│   ├── login.html
-│   ├── dashboard.html
-│   ├── monitoring.html
-│   ├── map.html
-│   ├── alerts.html
-│   ├── devices.html
-│   ├── incidents.html
-│   ├── reports.html
-│   ├── settings.html
-│   └── error.html
-├── static/
-│   ├── css/style.css
-│   ├── js/app.js
-│   └── images/
-└── uploads/
-```
+## How to Run
+1. Clone the repository:
+   git clone https://github.com/elakkiyan06-ux/FORESTGUARD.git
+2. Navigate to the project folder and create a virtual environment:
+   cd FORESTGUARD
+   python -m venv .venv
+3. Activate the virtual environment:
+   Windows PowerShell: .venv\Scripts\Activate.ps1
+   macOS / Linux: source .venv/bin/activate
+4. Install dependencies:
+   pip install -r requirements.txt
+5. Start the application:
+   python app.py
+6. Open http://127.0.0.1:5000 in the browser and sign in with demo credentials:
+   - Forest Officer: `officer@forestguard.gov` / `Officer@2026`
+   - Administrator: `admin@forestguard.gov` / `Admin@2026`
