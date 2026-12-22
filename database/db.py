@@ -431,10 +431,11 @@ def seed_demo_data(db, default_device_key):
     # 4. Detection Events across past 28 days for rich charts
     day_img = "/static/images/camera-elephant-day.png"
     night_img = "/static/images/camera-elephant-night.png"
+    farm_edge_img = "/static/images/camera-elephant-farm-edge.png"
 
     events = [
-        ("EVT-2026-1018", "FG-UNIT-001", "Asian Elephant", 96.4, ts(minutes_ago=14), night_img, 31, 23, 29, 54, "Low-Light IR", "Local Warning Cycle", 1, ts(minutes_ago=14)),
-        ("EVT-2026-1017", "FG-UNIT-003", "Asian Elephant", 92.8, ts(minutes_ago=62), day_img, 31, 23, 29, 54, "Day", "Local Warning Cycle", 1, ts(minutes_ago=62)),
+        ("EVT-2026-1018", "FG-UNIT-001", "Asian Elephant", 96.4, ts(minutes_ago=14), day_img, 31, 23, 29, 54, "Day", "Local Warning Cycle", 1, ts(minutes_ago=14)),
+        ("EVT-2026-1017", "FG-UNIT-003", "Asian Elephant", 92.8, ts(minutes_ago=62), farm_edge_img, 27, 32, 26, 48, "Day", "Local Warning Cycle", 1, ts(minutes_ago=62)),
         ("EVT-2026-1016", "FG-UNIT-002", "Asian Elephant", 89.5, ts(minutes_ago=185), night_img, 31, 23, 29, 54, "Low-Light IR", "Local Warning Cycle", 1, ts(minutes_ago=185)),
         ("EVT-2026-1015", "FG-UNIT-004", "Asian Elephant", 94.1, ts(days_ago=1, minutes_ago=40), night_img, 31, 23, 29, 54, "Low-Light IR", "Local Warning Cycle", 1, ts(days_ago=1, minutes_ago=40)),
         ("EVT-2026-1014", "FG-UNIT-001", "Asian Elephant", 88.2, ts(days_ago=1, minutes_ago=210), day_img, 31, 23, 29, 54, "Day", "Local Warning Cycle", 1, ts(days_ago=1, minutes_ago=210)),
@@ -471,8 +472,8 @@ def seed_demo_data(db, default_device_key):
 
     # 5. Wildlife Alerts
     alerts = [
-        ("ALT-2026-1042", event_map["EVT-2026-1018"], "FG-UNIT-001", "Sector A — Mudumalai Village Border", ts(minutes_ago=14), 96.4, "Critical", "New", "In-App Sent • WhatsApp Demo Placeholder", None, None, None, None, night_img, "Single bull elephant detected approaching boundary fencing. Local warning light cycle active.", 1),
-        ("ALT-2026-1041", event_map["EVT-2026-1017"], "FG-UNIT-003", "Sector C — Gudalur Farm Perimeter", ts(minutes_ago=62), 92.8, "High", "Acknowledged", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["suresh.k"], ts(minutes_ago=50), None, day_img, "Elephant movement near eastern crop boundary. Patrol team en route.", 1),
+        ("ALT-2026-1042", event_map["EVT-2026-1018"], "FG-UNIT-001", "Sector A — Mudumalai Village Border", ts(minutes_ago=14), 96.4, "Critical", "New", "In-App Sent • WhatsApp Demo Placeholder", None, None, None, None, day_img, "Single bull elephant detected approaching boundary fencing. Local warning light cycle active.", 1),
+        ("ALT-2026-1041", event_map["EVT-2026-1017"], "FG-UNIT-003", "Sector C — Gudalur Farm Perimeter", ts(minutes_ago=62), 92.8, "High", "Acknowledged", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["suresh.k"], ts(minutes_ago=50), None, farm_edge_img, "Elephant movement near eastern crop boundary. Patrol team en route.", 1),
         ("ALT-2026-1040", event_map["EVT-2026-1016"], "FG-UNIT-002", "Sector B — Bandipur Highway Edge", ts(minutes_ago=185), 89.5, "High", "Under Investigation", "In-App Sent • WhatsApp Demo Placeholder", user_map["meera.r"], user_map["meera.r"], ts(minutes_ago=170), None, night_img, "Visual confirmation requested; highway speed advisory issued locally.", 1),
         ("ALT-2026-1039", event_map["EVT-2026-1015"], "FG-UNIT-004", "Sector D — Masinagudi Waterhole Trail", ts(days_ago=1, minutes_ago=40), 94.1, "Critical", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["officer"], ts(days_ago=1, minutes_ago=32), ts(days_ago=1, minutes_ago=5), night_img, "Herd retreated safely back into core forest reserve after patrol verification.", 1),
         ("ALT-2026-1038", event_map["EVT-2026-1014"], "FG-UNIT-001", "Sector A — Mudumalai Village Border", ts(days_ago=1, minutes_ago=210), 88.2, "Medium", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["admin"], ts(days_ago=1, minutes_ago=195), ts(days_ago=1, minutes_ago=160), day_img, "Elephant lingered near grass buffer; returned toward river bank.", 1),
