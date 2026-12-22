@@ -218,7 +218,7 @@ def seed_demo_data(db, default_device_key):
             generate_password_hash("Admin@2026"),
             "Administrator",
             "FG-ADM-01",
-            "Nilgiris Forest Division",
+            "Sathyamangalam Tiger Reserve Division",
             "+91 94430 10001",
             ts(days_ago=120),
         ),
@@ -229,7 +229,7 @@ def seed_demo_data(db, default_device_key):
             generate_password_hash("Officer@2026"),
             "Forest Officer",
             "FG-RNG-14",
-            "Mudumalai North Range",
+            "Sathyamangalam North Range",
             "+91 94430 20412",
             ts(days_ago=95),
         ),
@@ -240,7 +240,7 @@ def seed_demo_data(db, default_device_key):
             generate_password_hash("Officer@2026"),
             "Forest Officer",
             "FG-RNG-19",
-            "Bandipur East Range",
+            "Bannari East Range",
             "+91 94430 20518",
             ts(days_ago=80),
         ),
@@ -251,7 +251,7 @@ def seed_demo_data(db, default_device_key):
             generate_password_hash("Officer@2026"),
             "Forest Officer",
             "FG-RNG-23",
-            "Gudalur Border Range",
+            "Thalavady Border Range",
             "+91 94430 20640",
             ts(days_ago=60),
         ),
@@ -270,11 +270,11 @@ def seed_demo_data(db, default_device_key):
     units = [
         (
             "FG-UNIT-001",
-            "Mudumalai North Boundary",
-            "Sector A — Mudumalai Village Border",
+            "Dhimbam Ghat Corridor",
+            "Sector A — Dhimbam Forest Border, Sathyamangalam",
             "North Corridor",
-            11.5924,
-            76.5356,
+            11.5882,
+            77.1156,
             "active",
             "Online",
             "4G LTE",
@@ -291,11 +291,11 @@ def seed_demo_data(db, default_device_key):
         ),
         (
             "FG-UNIT-002",
-            "Bandipur East Corridor",
-            "Sector B — Bandipur Highway Edge",
+            "Bannari Highway Edge",
+            "Sector B — Bannari Elephant Crossing, Sathyamangalam",
             "East Corridor",
-            11.6712,
-            76.6318,
+            11.5524,
+            77.1520,
             "active",
             "Online",
             "4G LTE",
@@ -312,11 +312,11 @@ def seed_demo_data(db, default_device_key):
         ),
         (
             "FG-UNIT-003",
-            "Gudalur Agricultural Edge",
-            "Sector C — Gudalur Farm Perimeter",
+            "Thalavady Agricultural Edge",
+            "Sector C — Thalavady Farm Perimeter, Sathyamangalam",
             "West Corridor",
-            11.5128,
-            76.4982,
+            11.7476,
+            76.9621,
             "active",
             "Online",
             "LoRa Backup",
@@ -333,11 +333,11 @@ def seed_demo_data(db, default_device_key):
         ),
         (
             "FG-UNIT-004",
-            "Masinagudi River Crossing",
-            "Sector D — Masinagudi Waterhole Trail",
+            "Hasanur Waterhole Trail",
+            "Sector D — Hasanur Reserve Trail, Sathyamangalam",
             "Central Corridor",
-            11.5735,
-            76.6435,
+            11.6745,
+            77.1432,
             "active",
             "Online",
             "4G LTE",
@@ -354,11 +354,11 @@ def seed_demo_data(db, default_device_key):
         ),
         (
             "FG-UNIT-005",
-            "Moyar Valley West Post",
-            "Sector E — Moyar Gorge Buffer Track",
+            "Bhavanisagar South Post",
+            "Sector E — Bhavanisagar Buffer Track, Sathyamangalam",
             "South Corridor",
-            11.5512,
-            76.5910,
+            11.4915,
+            77.0840,
             "maintenance",
             "Degraded",
             "4G LTE",
@@ -375,11 +375,11 @@ def seed_demo_data(db, default_device_key):
         ),
         (
             "FG-UNIT-006",
-            "Sigur Plateau South Gate",
-            "Sector F — Sigur Foothill Crossing",
+            "Germalam Plateau Gate",
+            "Sector F — Germalam Foothill Crossing, Sathyamangalam",
             "South-East Corridor",
-            11.4940,
-            76.6780,
+            11.6350,
+            77.2480,
             "offline",
             "Offline",
             "Disconnected",
@@ -472,16 +472,16 @@ def seed_demo_data(db, default_device_key):
 
     # 5. Wildlife Alerts
     alerts = [
-        ("ALT-2026-1042", event_map["EVT-2026-1018"], "FG-UNIT-001", "Sector A — Mudumalai Village Border", ts(minutes_ago=14), 96.4, "Critical", "New", "In-App Sent • WhatsApp Demo Placeholder", None, None, None, None, day_img, "Single bull elephant detected approaching boundary fencing. Local warning light cycle active.", 1),
-        ("ALT-2026-1041", event_map["EVT-2026-1017"], "FG-UNIT-003", "Sector C — Gudalur Farm Perimeter", ts(minutes_ago=62), 92.8, "High", "Acknowledged", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["suresh.k"], ts(minutes_ago=50), None, farm_edge_img, "Elephant movement near eastern crop boundary. Patrol team en route.", 1),
-        ("ALT-2026-1040", event_map["EVT-2026-1016"], "FG-UNIT-002", "Sector B — Bandipur Highway Edge", ts(minutes_ago=185), 89.5, "High", "Under Investigation", "In-App Sent • WhatsApp Demo Placeholder", user_map["meera.r"], user_map["meera.r"], ts(minutes_ago=170), None, night_img, "Visual confirmation requested; highway speed advisory issued locally.", 1),
-        ("ALT-2026-1039", event_map["EVT-2026-1015"], "FG-UNIT-004", "Sector D — Masinagudi Waterhole Trail", ts(days_ago=1, minutes_ago=40), 94.1, "Critical", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["officer"], ts(days_ago=1, minutes_ago=32), ts(days_ago=1, minutes_ago=5), night_img, "Herd retreated safely back into core forest reserve after patrol verification.", 1),
-        ("ALT-2026-1038", event_map["EVT-2026-1014"], "FG-UNIT-001", "Sector A — Mudumalai Village Border", ts(days_ago=1, minutes_ago=210), 88.2, "Medium", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["admin"], ts(days_ago=1, minutes_ago=195), ts(days_ago=1, minutes_ago=160), day_img, "Elephant lingered near grass buffer; returned toward river bank.", 1),
-        ("ALT-2026-1037", event_map["EVT-2026-1013"], "FG-UNIT-002", "Sector B — Bandipur Highway Edge", ts(days_ago=2, minutes_ago=95), 91.0, "High", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["meera.r"], user_map["meera.r"], ts(days_ago=2, minutes_ago=84), ts(days_ago=2, minutes_ago=48), night_img, "Confirmed safe crossing away from residential structures.", 1),
-        ("ALT-2026-1036", event_map["EVT-2026-1012"], "FG-UNIT-005", "Sector E — Moyar Gorge Buffer Track", ts(days_ago=3, minutes_ago=120), 83.7, "Low", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["suresh.k"], ts(days_ago=3, minutes_ago=98), ts(days_ago=3, minutes_ago=55), day_img, "Low-confidence daylight edge detection; verified as solitary elephant passing parallel to fence.", 1),
-        ("ALT-2026-1035", event_map["EVT-2026-1011"], "FG-UNIT-003", "Sector C — Gudalur Farm Perimeter", ts(days_ago=4, minutes_ago=50), 95.3, "Critical", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["admin"], ts(days_ago=4, minutes_ago=41), ts(days_ago=4, minutes_ago=12), night_img, "Field unit guided elephant away from paddy perimeter. No crop damage reported.", 1),
-        ("ALT-2026-1034", event_map["EVT-2026-1010"], "FG-UNIT-001", "Sector A — Mudumalai Village Border", ts(days_ago=5, minutes_ago=170), 90.6, "Medium", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["officer"], ts(days_ago=5, minutes_ago=158), ts(days_ago=5, minutes_ago=130), night_img, "Normal seasonal corridor movement verified via snapshot review.", 1),
-        ("ALT-2026-1033", event_map["EVT-2026-1009"], "FG-UNIT-006", "Sector F — Sigur Foothill Crossing", ts(days_ago=6, minutes_ago=45), 86.9, "Medium", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["meera.r"], user_map["meera.r"], ts(days_ago=6, minutes_ago=25), ts(days_ago=6, minutes_ago=2), day_img, "Routine evening pass documented prior to battery maintenance notice.", 1),
+        ("ALT-2026-1042", event_map["EVT-2026-1018"], "FG-UNIT-001", "Sector A — Dhimbam Forest Border, Sathyamangalam", ts(minutes_ago=14), 96.4, "Critical", "New", "In-App Sent • WhatsApp Demo Placeholder", None, None, None, None, day_img, "Single bull elephant detected approaching boundary fencing. Local warning light cycle active.", 1),
+        ("ALT-2026-1041", event_map["EVT-2026-1017"], "FG-UNIT-003", "Sector C — Thalavady Farm Perimeter, Sathyamangalam", ts(minutes_ago=62), 92.8, "High", "Acknowledged", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["suresh.k"], ts(minutes_ago=50), None, farm_edge_img, "Elephant movement near eastern crop boundary. Patrol team en route.", 1),
+        ("ALT-2026-1040", event_map["EVT-2026-1016"], "FG-UNIT-002", "Sector B — Bannari Elephant Crossing, Sathyamangalam", ts(minutes_ago=185), 89.5, "High", "Under Investigation", "In-App Sent • WhatsApp Demo Placeholder", user_map["meera.r"], user_map["meera.r"], ts(minutes_ago=170), None, night_img, "Visual confirmation requested; highway speed advisory issued locally.", 1),
+        ("ALT-2026-1039", event_map["EVT-2026-1015"], "FG-UNIT-004", "Sector D — Hasanur Reserve Trail, Sathyamangalam", ts(days_ago=1, minutes_ago=40), 94.1, "Critical", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["officer"], ts(days_ago=1, minutes_ago=32), ts(days_ago=1, minutes_ago=5), night_img, "Herd retreated safely back into core forest reserve after patrol verification.", 1),
+        ("ALT-2026-1038", event_map["EVT-2026-1014"], "FG-UNIT-001", "Sector A — Dhimbam Forest Border, Sathyamangalam", ts(days_ago=1, minutes_ago=210), 88.2, "Medium", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["admin"], ts(days_ago=1, minutes_ago=195), ts(days_ago=1, minutes_ago=160), day_img, "Elephant lingered near grass buffer; returned toward river bank.", 1),
+        ("ALT-2026-1037", event_map["EVT-2026-1013"], "FG-UNIT-002", "Sector B — Bannari Elephant Crossing, Sathyamangalam", ts(days_ago=2, minutes_ago=95), 91.0, "High", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["meera.r"], user_map["meera.r"], ts(days_ago=2, minutes_ago=84), ts(days_ago=2, minutes_ago=48), night_img, "Confirmed safe crossing away from residential structures.", 1),
+        ("ALT-2026-1036", event_map["EVT-2026-1012"], "FG-UNIT-005", "Sector E — Bhavanisagar Buffer Track, Sathyamangalam", ts(days_ago=3, minutes_ago=120), 83.7, "Low", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["suresh.k"], ts(days_ago=3, minutes_ago=98), ts(days_ago=3, minutes_ago=55), day_img, "Low-confidence daylight edge detection; verified as solitary elephant passing parallel to fence.", 1),
+        ("ALT-2026-1035", event_map["EVT-2026-1011"], "FG-UNIT-003", "Sector C — Thalavady Farm Perimeter, Sathyamangalam", ts(days_ago=4, minutes_ago=50), 95.3, "Critical", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["suresh.k"], user_map["admin"], ts(days_ago=4, minutes_ago=41), ts(days_ago=4, minutes_ago=12), night_img, "Field unit guided elephant away from paddy perimeter. No crop damage reported.", 1),
+        ("ALT-2026-1034", event_map["EVT-2026-1010"], "FG-UNIT-001", "Sector A — Dhimbam Forest Border, Sathyamangalam", ts(days_ago=5, minutes_ago=170), 90.6, "Medium", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["officer"], user_map["officer"], ts(days_ago=5, minutes_ago=158), ts(days_ago=5, minutes_ago=130), night_img, "Normal seasonal corridor movement verified via snapshot review.", 1),
+        ("ALT-2026-1033", event_map["EVT-2026-1009"], "FG-UNIT-006", "Sector F — Germalam Foothill Crossing, Sathyamangalam", ts(days_ago=6, minutes_ago=45), 86.9, "Medium", "Resolved", "In-App Sent • WhatsApp Demo Placeholder", user_map["meera.r"], user_map["meera.r"], ts(days_ago=6, minutes_ago=25), ts(days_ago=6, minutes_ago=2), day_img, "Routine evening pass documented prior to battery maintenance notice.", 1),
     ]
     db.executemany(
         """
@@ -496,20 +496,20 @@ def seed_demo_data(db, default_device_key):
 
     # 6. Incident Records
     incidents = [
-        ("INC-2026-0089", "ALT-2026-1042", "FG-UNIT-001", date_str(0), time_str(14), "Sector A — Mudumalai Village Border", 96.4, "Unassigned", None, "Pending Review", "Awaiting officer acknowledgement and field patrol dispatch.", 1, ts(minutes_ago=14)),
-        ("INC-2026-0088", "ALT-2026-1041", "FG-UNIT-003", date_str(0), time_str(62), "Sector C — Gudalur Farm Perimeter", 92.8, "Suresh Kumar", 12, "In Progress", "Patrol team monitoring boundary edge; animal moving parallel to treeline.", 1, ts(minutes_ago=62)),
-        ("INC-2026-0087", "ALT-2026-1040", "FG-UNIT-002", date_str(0), time_str(185), "Sector B — Bandipur Highway Edge", 89.5, "Meera Rajendran", 15, "In Progress", "Checking IR clip and confirming road corridor clearance.", 1, ts(minutes_ago=185)),
-        ("INC-2026-0086", "ALT-2026-1039", "FG-UNIT-004", date_str(1), "21:42:10", "Sector D — Masinagudi Waterhole Trail", 94.1, "Arjun Nair", 8, "Resolved", "Herd calmly turned back toward reserve forest; zero property damage.", 1, ts(days_ago=1, minutes_ago=40)),
-        ("INC-2026-0085", "ALT-2026-1038", "FG-UNIT-001", date_str(1), "16:18:22", "Sector A — Mudumalai Village Border", 88.2, "Arjun Nair", 15, "Resolved", "Border checked and cleared; local villagers notified via beat guard.", 1, ts(days_ago=1, minutes_ago=210)),
-        ("INC-2026-0084", "ALT-2026-1037", "FG-UNIT-002", date_str(2), "22:05:40", "Sector B — Bandipur Highway Edge", 91.0, "Meera Rajendran", 11, "Resolved", "Elephant moved east into protected corridor; highway clear.", 1, ts(days_ago=2, minutes_ago=95)),
-        ("INC-2026-0083", "ALT-2026-1036", "FG-UNIT-005", date_str(3), "17:44:05", "Sector E — Moyar Gorge Buffer Track", 83.7, "Suresh Kumar", 22, "Resolved", "Lens moisture noted for maintenance follow-up; elephant moved south.", 1, ts(days_ago=3, minutes_ago=120)),
-        ("INC-2026-0082", "ALT-2026-1035", "FG-UNIT-003", date_str(4), "23:19:12", "Sector C — Gudalur Farm Perimeter", 95.3, "Suresh Kumar", 9, "Resolved", "Early warning light cycle + patrol prevented crop raiding.", 1, ts(days_ago=4, minutes_ago=50)),
-        ("INC-2026-0081", "ALT-2026-1034", "FG-UNIT-001", date_str(5), "20:11:30", "Sector A — Mudumalai Village Border", 90.6, "Arjun Nair", 12, "Resolved", "Verified seasonal corridor transit; closed without incident.", 1, ts(days_ago=5, minutes_ago=170)),
-        ("INC-2026-0080", "ALT-2026-1033", "FG-UNIT-006", date_str(6), "18:52:47", "Sector F — Sigur Foothill Crossing", 86.9, "Meera Rajendran", 20, "Resolved", "Recorded safely. Battery replacement scheduled for unit.", 1, ts(days_ago=6, minutes_ago=45)),
-        ("INC-2026-0079", None, "FG-UNIT-002", date_str(8), "21:14:00", "Sector B — Bandipur Highway Edge", 93.4, "Meera Rajendran", 10, "Resolved", "Patrol confirmed corridor quiet after 25 minutes.", 1, ts(days_ago=8, minutes_ago=140)),
-        ("INC-2026-0078", None, "FG-UNIT-001", date_str(11), "19:03:20", "Sector A — Mudumalai Village Border", 91.2, "Arjun Nair", 14, "Resolved", "Deterrent beacon activated locally; elephant returned to forest.", 1, ts(days_ago=11, minutes_ago=80)),
-        ("INC-2026-0077", None, "FG-UNIT-004", date_str(15), "22:45:10", "Sector D — Masinagudi Waterhole Trail", 87.5, "Arjun Nair", 16, "Resolved", "Night patrol documented passage near waterhole.", 1, ts(days_ago=15, minutes_ago=220)),
-        ("INC-2026-0076", None, "FG-UNIT-003", date_str(19), "01:12:44", "Sector C — Gudalur Farm Perimeter", 94.8, "Suresh Kumar", 13, "Resolved", "Rapid intervention kept boundary fence intact.", 1, ts(days_ago=19, minutes_ago=60)),
+        ("INC-2026-0089", "ALT-2026-1042", "FG-UNIT-001", date_str(0), time_str(14), "Sector A — Dhimbam Forest Border, Sathyamangalam", 96.4, "Unassigned", None, "Pending Review", "Awaiting officer acknowledgement and field patrol dispatch.", 1, ts(minutes_ago=14)),
+        ("INC-2026-0088", "ALT-2026-1041", "FG-UNIT-003", date_str(0), time_str(62), "Sector C — Thalavady Farm Perimeter, Sathyamangalam", 92.8, "Suresh Kumar", 12, "In Progress", "Patrol team monitoring boundary edge; animal moving parallel to treeline.", 1, ts(minutes_ago=62)),
+        ("INC-2026-0087", "ALT-2026-1040", "FG-UNIT-002", date_str(0), time_str(185), "Sector B — Bannari Elephant Crossing, Sathyamangalam", 89.5, "Meera Rajendran", 15, "In Progress", "Checking IR clip and confirming road corridor clearance.", 1, ts(minutes_ago=185)),
+        ("INC-2026-0086", "ALT-2026-1039", "FG-UNIT-004", date_str(1), "21:42:10", "Sector D — Hasanur Reserve Trail, Sathyamangalam", 94.1, "Arjun Nair", 8, "Resolved", "Herd calmly turned back toward reserve forest; zero property damage.", 1, ts(days_ago=1, minutes_ago=40)),
+        ("INC-2026-0085", "ALT-2026-1038", "FG-UNIT-001", date_str(1), "16:18:22", "Sector A — Dhimbam Forest Border, Sathyamangalam", 88.2, "Arjun Nair", 15, "Resolved", "Border checked and cleared; local villagers notified via beat guard.", 1, ts(days_ago=1, minutes_ago=210)),
+        ("INC-2026-0084", "ALT-2026-1037", "FG-UNIT-002", date_str(2), "22:05:40", "Sector B — Bannari Elephant Crossing, Sathyamangalam", 91.0, "Meera Rajendran", 11, "Resolved", "Elephant moved east into protected corridor; highway clear.", 1, ts(days_ago=2, minutes_ago=95)),
+        ("INC-2026-0083", "ALT-2026-1036", "FG-UNIT-005", date_str(3), "17:44:05", "Sector E — Bhavanisagar Buffer Track, Sathyamangalam", 83.7, "Suresh Kumar", 22, "Resolved", "Lens moisture noted for maintenance follow-up; elephant moved south.", 1, ts(days_ago=3, minutes_ago=120)),
+        ("INC-2026-0082", "ALT-2026-1035", "FG-UNIT-003", date_str(4), "23:19:12", "Sector C — Thalavady Farm Perimeter, Sathyamangalam", 95.3, "Suresh Kumar", 9, "Resolved", "Early warning light cycle + patrol prevented crop raiding.", 1, ts(days_ago=4, minutes_ago=50)),
+        ("INC-2026-0081", "ALT-2026-1034", "FG-UNIT-001", date_str(5), "20:11:30", "Sector A — Dhimbam Forest Border, Sathyamangalam", 90.6, "Arjun Nair", 12, "Resolved", "Verified seasonal corridor transit; closed without incident.", 1, ts(days_ago=5, minutes_ago=170)),
+        ("INC-2026-0080", "ALT-2026-1033", "FG-UNIT-006", date_str(6), "18:52:47", "Sector F — Germalam Foothill Crossing, Sathyamangalam", 86.9, "Meera Rajendran", 20, "Resolved", "Recorded safely. Battery replacement scheduled for unit.", 1, ts(days_ago=6, minutes_ago=45)),
+        ("INC-2026-0079", None, "FG-UNIT-002", date_str(8), "21:14:00", "Sector B — Bannari Elephant Crossing, Sathyamangalam", 93.4, "Meera Rajendran", 10, "Resolved", "Patrol confirmed corridor quiet after 25 minutes.", 1, ts(days_ago=8, minutes_ago=140)),
+        ("INC-2026-0078", None, "FG-UNIT-001", date_str(11), "19:03:20", "Sector A — Dhimbam Forest Border, Sathyamangalam", 91.2, "Arjun Nair", 14, "Resolved", "Deterrent beacon activated locally; elephant returned to forest.", 1, ts(days_ago=11, minutes_ago=80)),
+        ("INC-2026-0077", None, "FG-UNIT-004", date_str(15), "22:45:10", "Sector D — Hasanur Reserve Trail, Sathyamangalam", 87.5, "Arjun Nair", 16, "Resolved", "Night patrol documented passage near waterhole.", 1, ts(days_ago=15, minutes_ago=220)),
+        ("INC-2026-0076", None, "FG-UNIT-003", date_str(19), "01:12:44", "Sector C — Thalavady Farm Perimeter, Sathyamangalam", 94.8, "Suresh Kumar", 13, "Resolved", "Rapid intervention kept boundary fence intact.", 1, ts(days_ago=19, minutes_ago=60)),
     ]
     db.executemany(
         """
@@ -524,11 +524,11 @@ def seed_demo_data(db, default_device_key):
 
     # 7. Notifications
     notifs = [
-        ("Critical Elephant Detection — FG-UNIT-001", "Elephant detected at Sector A (Mudumalai Village Border) with 96.4% confidence. Awaiting acknowledgement.", "Critical", "ALT-2026-1042", "FG-UNIT-001", 0, None, "Demo Placeholder (Not Sent)", ts(minutes_ago=14)),
-        ("High Priority Alert — FG-UNIT-003", "Detection at Gudalur Farm Perimeter (92.8% confidence). Assigned to Suresh Kumar.", "High", "ALT-2026-1041", "FG-UNIT-003", 0, None, "Demo Placeholder (Not Sent)", ts(minutes_ago=62)),
-        ("Unit Offline — FG-UNIT-006", "Sigur Plateau South Gate missed heartbeat. Battery reported at 12% prior to disconnect.", "High", None, "FG-UNIT-006", 0, None, "Demo Placeholder (Not Sent)", ts(minutes_ago=180)),
-        ("Maintenance Required — FG-UNIT-005", "Low-light camera visibility degraded at Moyar Valley West Post. Battery at 34%.", "Medium", None, "FG-UNIT-005", 1, user_map["admin"], "Demo Placeholder (Not Sent)", ts(days_ago=1, minutes_ago=10)),
-        ("Incident Resolved — INC-2026-0086", "Arjun Nair resolved Masinagudi Waterhole Trail alert in 8 minutes.", "Info", "ALT-2026-1039", "FG-UNIT-004", 1, user_map["officer"], "Demo Placeholder (Not Sent)", ts(days_ago=1, minutes_ago=5)),
+        ("Critical Elephant Detection — FG-UNIT-001", "Elephant detected at Sector A (Dhimbam Forest Border, Sathyamangalam) with 96.4% confidence. Awaiting acknowledgement.", "Critical", "ALT-2026-1042", "FG-UNIT-001", 0, None, "Demo Placeholder (Not Sent)", ts(minutes_ago=14)),
+        ("High Priority Alert — FG-UNIT-003", "Detection at Thalavady Farm Perimeter, Sathyamangalam (92.8% confidence). Assigned to Suresh Kumar.", "High", "ALT-2026-1041", "FG-UNIT-003", 0, None, "Demo Placeholder (Not Sent)", ts(minutes_ago=62)),
+        ("Unit Offline — FG-UNIT-006", "Germalam Plateau Gate missed heartbeat. Battery reported at 12% prior to disconnect.", "High", None, "FG-UNIT-006", 0, None, "Demo Placeholder (Not Sent)", ts(minutes_ago=180)),
+        ("Maintenance Required — FG-UNIT-005", "Low-light camera visibility degraded at Bhavanisagar South Post. Battery at 34%.", "Medium", None, "FG-UNIT-005", 1, user_map["admin"], "Demo Placeholder (Not Sent)", ts(days_ago=1, minutes_ago=10)),
+        ("Incident Resolved — INC-2026-0086", "Arjun Nair resolved Hasanur Reserve Trail alert in 8 minutes.", "Info", "ALT-2026-1039", "FG-UNIT-004", 1, user_map["officer"], "Demo Placeholder (Not Sent)", ts(days_ago=1, minutes_ago=5)),
     ]
     db.executemany(
         """
@@ -550,7 +550,7 @@ def seed_demo_data(db, default_device_key):
         ("refresh_interval_seconds", "30", "dashboard", "Automatic telemetry polling interval in seconds", "system", ts(days_ago=30)),
         ("heartbeat_timeout_minutes", "15", "device", "Minutes before a silent unit is marked offline", "system", ts(days_ago=30)),
         ("local_safety_deterrent_policy", "Autonomous local cycle only (no remote siren override)", "device", "Approved physical safety policy for deployed units", "system", ts(days_ago=30)),
-        ("division_name", "Nilgiris Forest Division — Boundary Early Warning Cell", "system", "Primary operating department unit", "system", ts(days_ago=30)),
+        ("division_name", "Sathyamangalam Tiger Reserve — Boundary Early Warning Cell", "system", "Primary operating department unit", "system", ts(days_ago=30)),
         ("project_id", "FTM_SM_03_03", "system", "FORESTGUARD sub-project identifier", "system", ts(days_ago=30)),
     ]
     db.executemany(
@@ -563,11 +563,11 @@ def seed_demo_data(db, default_device_key):
 
     # 9. Recent System Activities
     activities = [
-        ("Edge AI Engine", "Detection", "New elephant detection recorded (96.4% confidence) at Mudumalai North Boundary.", "FG-UNIT-001", ts(minutes_ago=14)),
+        ("Edge AI Engine", "Detection", "New elephant detection recorded (96.4% confidence) at Dhimbam Ghat Corridor, Sathyamangalam.", "FG-UNIT-001", ts(minutes_ago=14)),
         ("Suresh Kumar", "Alert Action", "Acknowledged alert ALT-2026-1041 and dispatched boundary patrol.", "FG-UNIT-003", ts(minutes_ago=50)),
         ("Meera Rajendran", "Investigation", "Moved alert ALT-2026-1040 to Under Investigation.", "FG-UNIT-002", ts(minutes_ago=170)),
-        ("System Monitor", "Connectivity", "No heartbeat received from Sigur Plateau South Gate. Status set to Offline.", "FG-UNIT-006", ts(days_ago=1, minutes_ago=290)),
-        ("System Monitor", "Maintenance", "Low solar charge and degraded lens score reported at Moyar Valley West Post.", "FG-UNIT-005", ts(days_ago=1, minutes_ago=60)),
+        ("System Monitor", "Connectivity", "No heartbeat received from Germalam Plateau Gate. Status set to Offline.", "FG-UNIT-006", ts(days_ago=1, minutes_ago=290)),
+        ("System Monitor", "Maintenance", "Low solar charge and degraded lens score reported at Bhavanisagar South Post.", "FG-UNIT-005", ts(days_ago=1, minutes_ago=60)),
         ("Arjun Nair", "Incident Closed", "Marked incident INC-2026-0086 as Resolved (response time: 8 mins).", "FG-UNIT-004", ts(days_ago=1, minutes_ago=5)),
     ]
     db.executemany(

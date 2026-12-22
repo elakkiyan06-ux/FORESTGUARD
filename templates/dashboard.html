@@ -96,7 +96,7 @@
   <div class="card">
     <div class="card-header">
       <div>
-        <h2 class="card-title">Forest Boundary Map Preview</h2>
+        <h2 class="card-title">Sathyamangalam Tiger Reserve — Satellite Map</h2>
         <p class="card-subtitle">Simulated sector marker positions</p>
       </div>
       <a href="{{ url_for('views.boundary_map') }}" class="btn btn-secondary btn-sm">Open Map</a>
@@ -295,11 +295,20 @@
       }
 
       if (!previewMap) {
-        previewMap = L.map("dashboardMap", { scrollWheelZoom: false }).setView([11.575, 76.59], 11);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "&copy; OpenStreetMap",
-          maxZoom: 18,
-        }).addTo(previewMap);
+        previewMap = L.map("dashboardMap", { scrollWheelZoom: false }).setView([11.615, 77.115], 11);
+        L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          {
+            attribution: "Tiles &copy; Esri",
+            maxZoom: 18,
+          }
+        ).addTo(previewMap);
+        L.tileLayer(
+          "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+          {
+            maxZoom: 18,
+          }
+        ).addTo(previewMap);
         previewMarkers = L.layerGroup().addTo(previewMap);
       }
 

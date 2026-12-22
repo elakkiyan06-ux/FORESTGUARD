@@ -22,7 +22,7 @@
 <div class="card">
   <div class="card-header">
     <div>
-      <h2 class="card-title">Deployed Monitoring Unit Locations (OpenStreetMap)</h2>
+      <h2 class="card-title">Deployed Monitoring Unit Locations — Sathyamangalam Tiger Reserve (Satellite)</h2>
       <p class="card-subtitle">Click any coloured marker to view unit status, battery, connectivity, and last detection time.</p>
     </div>
     <div class="map-legend">
@@ -107,11 +107,34 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    map = L.map("boundaryMap").setView([11.575, 76.59], 11);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    map = L.map("boundaryMap").setView([11.615, 77.115], 11);
+
+    const satelliteBase = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        attribution: "Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics",
+        maxZoom: 18,
+      }
+    );
+    const satelliteLabels = L.tileLayer(
+      "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      {
+        attribution: "Labels &copy; Esri",
+        maxZoom: 18,
+      }
+    );
+    const satelliteHybrid = L.layerGroup([satelliteBase, satelliteLabels]).addTo(map);
+    const streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 18,
-    }).addTo(map);
+    });
+
+    L.control.layers(
+      { "Satellite (Sathyamangalam)": satelliteHybrid, "Street Map": streetLayer },
+      null,
+      { position: "topright" }
+    ).addTo(map);
+
     markersLayer = L.layerGroup().addTo(map);
 
     try {
