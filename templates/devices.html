@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="info-banner info mb-18">
+  <strong>Safety &amp; Control Policy:</strong> Physical warning actuators (siren, outdoor speaker, red beacon, and warning lights) operate strictly under approved autonomous local safety rules. Unrestricted remote actuation is disabled; this dashboard provides read-only hardware status monitoring.
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Deployed Monitoring Units ({{ devices|length }})</h2>
+      <p class="card-subtitle">Raspberry Pi 5 hardware telemetry, solar LiFePO4 battery status, and actuator indicators (Simulated Data)</p>
+    </div>
+    <span class="badge badge-warning">Simulated Telemetry • Demo Mode</span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Unit ID</th>
+          <th>Deployment Location</th>
+          <th>Device Status</th>
+          <th>Battery</th>
+          <th>Solar</th>
+          <th>Camera</th>
+          <th>Network</th>
+          <th>Siren</th>
+          <th>Speaker</th>
+          <th>Warning Lights</th>
+          <th>Last Comm.</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in devices %}
+        <tr>
+          <td class="mono" style="font-weight:600;white-space:nowrap;">{{ d.unit_id }}</td>
+          <td>
+            <div style="font-weight:500;">{{ d.name }}</div>
+            <div class="form-hint">{{ d.location }}</div>
+          </td>
+          <td>
+            {% if d.status == 'active' %}
+              <span class="badge badge-active">Active</span>
+            {% elif d.status == 'maintenance' %}
+              <span class="badge badge-maintenance">Maintenance</span>
+            {% else %}
+              <span class="badge badge-offline">Offline</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="battery-meter">
+              <div class="battery-bar">
+                <div class="battery-fill {{ 'low' if d.battery_pct < 25 else ('warn' if d.battery_pct < 50 else '') }}" style="width:{{ d.battery_pct }}%;"></div>
+              </div>
+              <span class="mono">{{ d.battery_pct }}%</span>
+            </div>
+          </td>
+          <td style="white-space:nowrap;">{{ d.solar_status }}</td>
+          <td><span class="badge {{ 'badge-active' if d.camera_status == 'Online' else ('badge-warning' if d.camera_status == 'Degraded' else 'badge-offline') }}">{{ d.camera_status }}</span></td>
+          <td style="white-space:nowrap;">{{ d.connectivity_status }}</td>
+          <td><span class="badge {{ 'badge-offline' if d.siren_status == 'Offline' else ('badge-warning' if 'Active' in (d.siren_status or '') else 'badge-grey') }}">{{ d.siren_status or 'Standby' }}</span></td>
+          <td><span class="badge {{ 'badge-offline' if d.speaker_status == 'Offline' else 'badge-grey' }}">{{ d.speaker_status or 'Standby' }}</span></td>
+          <td><span class="badge {{ 'badge-offline' if d.warning_light_status == 'Offline' else ('badge-critical' if 'Active' in (d.warning_light_status or '') else ('badge-warning' if 'Check' in (d.warning_light_status or '') else 'badge-grey')) }}">{{ d.warning_light_status or 'Standby' }}</span></td>
+          <td style="white-space:nowrap;font-size:12px;color:var(--fg-text-muted);">{{ d.last_communication or '--' }}</td>
+          <td>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openDeviceDetails('{{ d.unit_id }}')">View</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Device Details Modal -->
+<div class="modal-backdrop" id="deviceModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="deviceModalTitle">Device Details</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('deviceModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="deviceModalBody">Loading...</div>
+    <div class="modal-footer" id="deviceModalFooter">
+      <button type="button" class="btn btn-secondary" onclick="FG.closeModal('deviceModal')">Close</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const FOCUS_UNIT = {{ focus_unit|tojson }};
+
+  async function openDeviceDetails(unitId) {
+    try {
+      const { unit, recent_alerts } = await FG.apiFetch(`/api/units/${encodeURIComponent(unitId)}`);
+      document.getElementById("deviceModalTitle").textContent = `${unit.unit_id} — ${unit.name}`;
+
+      const alertsHtml = recent_alerts.length
+        ? recent_alerts.map((a) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--fg-border);font-size:12.5px;">
+              <div><strong class="mono">${FG.escapeHtml(a.alert_id)}</strong> • ${FG.escapeHtml(a.detected_at)}</div>
+              <div><span class="badge ${FG.severityBadgeClass(a.severity)}">${FG.escapeHtml(a.severity)}</span> <span class="badge ${FG.statusBadgeClass(a.status)}">${FG.escapeHtml(a.status)}</span></div>
+            </div>`).join("")
+        : `<div class="form-hint">No recent alerts recorded for this unit.</div>`;
+
+      document.getElementById("deviceModalBody").innerHTML = `
+        <div class="detail-list">
+          <div><div class="detail-label">Deployment Location</div><div class="detail-value">${FG.escapeHtml(unit.location)}</div></div>
+          <div><div class="detail-label">Corridor Zone</div><div class="detail-value">${FG.escapeHtml(unit.zone)}</div></div>
+          <div><div class="detail-label">Coordinates (Simulated)</div><div class="detail-value mono">${unit.latitude}, ${unit.longitude}</div></div>
+          <div><div class="detail-label">Hardware Platform</div><div class="detail-value">${FG.escapeHtml(unit.hardware_model)}</div></div>
+          <div><div class="detail-label">Camera Module</div><div class="detail-value">${FG.escapeHtml(unit.camera_model)}</div></div>
+          <div><div class="detail-label">AI Model Version</div><div class="detail-value">${FG.escapeHtml(unit.ai_model)}</div></div>
+          <div><div class="detail-label">Battery (LiFePO4)</div><div class="detail-value">${unit.battery_pct}% (${unit.battery_voltage || "--"} V)</div></div>
+          <div><div class="detail-label">Solar MPPT Charge</div><div class="detail-value">${FG.escapeHtml(unit.solar_status)} (${unit.solar_watts || 0} W)</div></div>
+          <div><div class="detail-label">Network &amp; Signal</div><div class="detail-value">${FG.escapeHtml(unit.connectivity_status)} (${unit.signal_strength || 0}%)</div></div>
+          <div><div class="detail-label">CPU Temp / Storage</div><div class="detail-value">${unit.cpu_temp_c || "--"}°C / ${unit.storage_used_pct || 0}% used</div></div>
+          <div><div class="detail-label">Siren / Speaker Status</div><div class="detail-value">${FG.escapeHtml(unit.siren_status || "Standby")} / ${FG.escapeHtml(unit.speaker_status || "Standby")}</div></div>
+          <div><div class="detail-label">Warning Lights / Beacon</div><div class="detail-value">${FG.escapeHtml(unit.warning_light_status || "Standby")} / ${FG.escapeHtml(unit.beacon_status || "Standby")}</div></div>
+        </div>
+        <div class="info-banner info mt-12">
+          Read-only actuator monitoring. Local Raspberry Pi safety logic controls siren, speaker, beacon, and warning light cycles.
+        </div>
+        <h4 style="margin:16px 0 6px;font-size:13.5px;">Recent Alerts from This Unit</h4>
+        <div>${alertsHtml}</div>
+      `;
+
+      document.getElementById("deviceModalFooter").innerHTML = `
+        <a href="/monitoring?unit=${encodeURIComponent(unit.unit_id)}" class="btn btn-secondary">Open Live Feed</a>
+        <a href="/map?unit=${encodeURIComponent(unit.unit_id)}" class="btn btn-secondary">Locate on Map</a>
+        <button type="button" class="btn btn-primary" onclick="FG.closeModal('deviceModal')">Close</button>
+      `;
+      FG.openModal("deviceModal");
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (FOCUS_UNIT) {
+      openDeviceDetails(FOCUS_UNIT);
+    }
+  });
+</script>
+{% endblock %}

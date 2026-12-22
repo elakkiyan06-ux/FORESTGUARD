@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "FORESTGUARD (Updated Flask Web)",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe"
+  }
+}

@@ -1,72 +1,121 @@
-AI-Based Human–Elephant Conflict Prevention and Early Warning System Integrated with Smart Forest Patrol and Nursery Management
+# FORESTGUARD — AI-Based Elephant Detection and Early Warning System
 
-Problem Statement
+**Project ID:** `FTM_SM_03_03`  
+**Main Project ID:** `FTM_MP_03`
 
-Human–elephant conflict is a major concern in forest-bordering villages and agricultural areas. Elephants entering agricultural lands and residential areas can cause crop damage, property loss and threats to human and animal safety. Existing monitoring and warning methods may not always provide timely information to forest officers and nearby communities. An intelligent system is needed to detect elephant movement, generate early warnings and support timely intervention.
+FORESTGUARD is a clean, government-department monitoring and early warning dashboard built for forest officers to monitor solar-powered Raspberry Pi 5 elephant-detection units deployed along forest boundaries.
 
-Description
+---
 
-FORESTGUARD is an AI-based human–elephant conflict prevention and early-warning system designed to monitor elephant movement near forest boundaries and agricultural areas. It uses an AI-enabled camera connected to a Raspberry Pi to detect and identify elephant movement. Once a detection is verified, the system can activate warning mechanisms such as a siren, controlled deterrent audio and 360-degree red LED beacons. Detection events are communicated to a web dashboard, enabling forest officers to monitor alerts and incident information. Solar power and battery storage are planned to support operation in remote locations.
+## Features Implemented
 
-The overall project also integrates two supporting software modules: Forest Road, Patrol Route and Infrastructure Asset Management System, and Forest Nursery Management and Seedling Quality Assessment System. Together, these modules aim to provide a unified platform for forest monitoring and management.
+- **Role-Based Authentication (`/login`, `/logout`)** — Secure password hashing via Werkzeug, form validation, show/hide password toggle, and clearly labelled hackathon demo credentials.
+- **Command Dashboard (`/dashboard`)** — Six KPI cards, 7-day elephant detection trend chart (Chart.js), OpenStreetMap boundary preview (Leaflet.js), recent wildlife alerts, monitoring unit status, recent system activities, and Administrator Demo Mode simulator button.
+- **Live Monitoring (`/monitoring`)** — Monitoring unit selector, simulated live/offline camera feed with elephant detection bounding box, confidence percentage, timestamps, telemetry sidebar, detection snapshot modal, and Raspberry Pi 5 integration readiness.
+- **Forest Boundary Map (`/map`)** — Leaflet.js + OpenStreetMap with colour-coded markers (`Green` Active, `Red` Elephant Detected, `Yellow` Maintenance, `Grey` Offline), status filter, legend, and detailed popups.
+- **Wildlife Alert Management (`/alerts`)** — Searchable and filterable alert queue with snapshot thumbnails, severity/status badges, View Details, Acknowledge, Assign Officer, and Mark as Resolved actions.
+- **Device Management (`/devices`)** — Table-based telemetry for Raspberry Pi 5 units, LiFePO4 battery, MPPT solar charging, camera, connectivity, and read-only warning actuator status (siren, speaker, lights, beacon).
+- **Incident History (`/incidents`)** — Searchable, date/status-filterable, paginated archive with detail modal.
+- **Reports & Analytics (`/reports`)** — Daily, weekly, and monthly detection charts, top affected locations, resolved vs unresolved incidents, device availability, CSV download (`/reports/export/csv`), and print stylesheet.
+- **Settings (`/settings`)** — Account profile update, persistent notification and alert preferences, WhatsApp placeholder notice, Admin Demo Mode simulator, system information, and device configuration reference.
+- **In-App Notifications** — Unread badge count, live notification dropdown, mark single/all as read, and WhatsApp demo placeholder note.
 
-Key Features
+---
 
-- AI-based elephant detection using a smart camera and Raspberry Pi.
-- Early-warning mechanism for potential elephant movement.
-- Automated siren and controlled deterrent audio activation.
-- 360-degree red LED beacon warning system.
-- Real-time detection alerts for forest officers.
-- Web dashboard for monitoring detection events and incident history.
-- Solar-powered hardware system for remote-area operation.
-- Integrated forest patrol and nursery management software modules.
+## Demo Credentials (Hackathon Demonstration)
 
-Technologies Used
+| Role | Email | Password |
+|------|-------|----------|
+| Forest Officer | `officer@forestguard.gov` | `Officer@2026` |
+| Administrator | `admin@forestguard.gov` | `Admin@2026` |
 
-- Programming Languages: Python, HTML, CSS, JavaScript.
-- AI/ML: YOLO-based object detection, OpenCV.
-- Main Processing Unit: Raspberry Pi 5.
-- Embedded Controller: ESP32.
-- Camera: Arducam IMX462.
-- Sensors: PIR motion sensor.
-- Communication: Wi-Fi / 4G connectivity.
-- Power System: Solar panel, MPPT charge controller and LiFePO4 battery.
-- Web Development: HTML, CSS and JavaScript.
-- Backend and Database: To be finalized based on implementation.
+> **Demo Mode Notice:** The application ships with realistic simulated data for **6 monitoring units** (4 active, 1 maintenance, 1 offline), detections, alerts, incidents, and notifications. No real WhatsApp messages are sent and no physical sirens are triggered remotely.
 
-Tools Used
+---
 
-- Visual Studio Code
-- Git and GitHub
-- Raspberry Pi OS
-- Arduino IDE
-- Google Colab
-- OpenCV and YOLO tools
-- Figma
-- Postman
+## Installation & Execution
 
-Team Members
+```bash
+# 1. Navigate to the FORESTGUARD folder
+cd FORESTGUARD
 
-Name| Roll Number| Role
+# 2. Create and activate a virtual environment
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS / Linux:
+source .venv/bin/activate
 
+# 3. Install dependencies
+pip install -r requirements.txt
 
-Elakkiyan Velusamy| 7376252IT155| Team Leader, Project Coordination and Integration
+# 4. Run the application
+python app.py
+```
 
+Open `http://127.0.0.1:5000/` in your browser. The SQLite database (`database/forestguard.db`) is automatically initialized and seeded on first startup.
 
-Rakhavi C| 7376252IT294| AI/ML Development
+---
 
+## Environment Variables (Optional)
 
-Madhuvaru N PS| 7376252IT235| Hardware Design and Implementation
+| Variable | Description |
+|----------|-------------|
+| `FORESTGUARD_SECRET_KEY` | Flask session secret key (override in production) |
+| `FORESTGUARD_DEMO_MODE` | `true` or `false` (defaults to `true`) |
+| `FORESTGUARD_DEMO_DEVICE_KEY` | Default API key seeded for demo Raspberry Pi units |
+| `FORESTGUARD_DB_PATH` | Custom SQLite database file path |
 
+---
 
-Siddhartha N N A| 7376252IT345| Embedded Systems and IoT
+## Hardware REST API (Raspberry Pi 5 Integration)
 
+Device endpoints use separate authentication from officer login via headers:
+- `X-Device-ID`: e.g., `FG-UNIT-001`
+- `X-Device-Key`: provisioned per-unit key (`fg-pi5-demo-token-2026` in demo seed)
 
-Shruti D K| 7376252IT343| Website Development and UI/UX Design
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| `POST` | `/api/device/heartbeat` | Update unit connectivity heartbeat |
+| `POST` | `/api/device/status` | Full hardware & actuator telemetry snapshot |
+| `POST` | `/api/device/battery` | Lightweight LiFePO4 & solar charge update |
+| `POST` | `/api/device/detection` | Ingest elephant detection event + optional image upload |
+| `POST` | `/api/device/camera-feed` | Update camera stream status metadata |
 
+---
 
-Kavin R A| 7376252IT214| Backend, Database and Testing
+## Folder Structure
 
-How to Run
-
-In Local Server
+```text
+FORESTGUARD/
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── database/
+│   ├── __init__.py
+│   ├── db.py
+│   └── forestguard.db       # Created automatically on startup
+├── routes/
+│   ├── __init__.py
+│   ├── auth.py
+│   ├── views.py
+│   └── api.py
+├── templates/
+│   ├── base.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── monitoring.html
+│   ├── map.html
+│   ├── alerts.html
+│   ├── devices.html
+│   ├── incidents.html
+│   ├── reports.html
+│   ├── settings.html
+│   └── error.html
+├── static/
+│   ├── css/style.css
+│   ├── js/app.js
+│   └── images/
+└── uploads/
+```

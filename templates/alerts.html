@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card mb-18">
+  <div class="card-body compact">
+    <div class="filter-bar">
+      <input type="search" id="alertSearch" class="form-control search-input" placeholder="Search by Alert ID, Unit ID, or location...">
+      <select id="alertStatusFilter" class="form-control">
+        <option value="All">All Statuses</option>
+        <option value="New">New</option>
+        <option value="Acknowledged">Acknowledged</option>
+        <option value="Under Investigation">Under Investigation</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <select id="alertSeverityFilter" class="form-control">
+        <option value="All">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <button type="button" class="btn btn-secondary btn-sm" id="resetAlertFilters">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Wildlife Alert Queue</h2>
+      <p class="card-subtitle">Acknowledge detections, assign responding officers, and record incident outcomes.</p>
+    </div>
+    <span class="badge badge-primary" id="alertCountBadge">0 alerts</span>
+  </div>
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Snapshot</th>
+          <th>Alert / Unit</th>
+          <th>Location &amp; Time</th>
+          <th>Confidence</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Notification</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="alertsTableBody">
+        <tr><td colspan="8" style="text-align:center;padding:24px;color:var(--fg-text-muted);">Loading alerts...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Alert Details & Actions Modal -->
+<div class="modal-backdrop" id="alertDetailModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="alertModalTitle">Alert Details</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('alertDetailModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="alertModalBody"></div>
+    <div class="modal-footer" id="alertModalFooter"></div>
+  </div>
+</div>
+
+<!-- Assign Officer Modal -->
+<div class="modal-backdrop" id="assignModal">
+  <div class="modal-dialog" style="max-width:440px;">
+    <div class="modal-header">
+      <h3 class="modal-title">Assign Responding Officer</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('assignModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 12px;font-size:13px;color:var(--fg-text-muted);">
+        Assign alert <strong class="mono" id="assignAlertIdLabel">--</strong> to a forest officer for field verification.
+      </p>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" for="assignOfficerSelect">Select Officer</label>
+        <select id="assignOfficerSelect" class="form-control">
+          {% for o in officers %}
+          <option value="{{ o.id }}">{{ o.full_name }} ({{ o.role }} — {{ o.division }})</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="FG.closeModal('assignModal')">Cancel</button>
+      <button type="button" class="btn btn-primary" id="confirmAssignBtn">Assign Officer</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const FOCUS_ALERT = {{ focus_alert|tojson }};
+  let activeAssignAlertId = null;
+
+  async function loadAlerts() {
+    const q = document.getElementById("alertSearch").value.trim();
+    const status = document.getElementById("alertStatusFilter").value;
+    const severity = document.getElementById("alertSeverityFilter").value;
+
+    const params = new URLSearchParams({ q, status, severity });
+    try {
+      const data = await FG.apiFetch(`/api/alerts?${params.toString()}`);
+      const rows = data.alerts || [];
+      document.getElementById("alertCountBadge").textContent = `${rows.length} alert${rows.length === 1 ? "" : "s"}`;
+
+      const tbody = document.getElementById("alertsTableBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--fg-text-muted);">No matching alerts found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map((a) => {
+          const isCrit = a.severity === "Critical" && a.status !== "Resolved";
+          const isResolved = a.status === "Resolved";
+          return `
+            <tr class="${isCrit ? "row-critical" : ""}">
+              <td><img class="table-thumb" src="${FG.escapeHtml(a.image_path)}" alt="Detection snapshot"></td>
+              <td>
+                <div class="mono" style="font-weight:600;">${FG.escapeHtml(a.alert_id)}</div>
+                <div class="form-hint">${FG.escapeHtml(a.unit_id)}</div>
+              </td>
+              <td>
+                <div>${FG.escapeHtml(a.location)}</div>
+                <div class="form-hint">${FG.escapeHtml(a.detected_at)}</div>
+              </td>
+              <td><strong>${Number(a.confidence).toFixed(1)}%</strong></td>
+              <td><span class="badge ${FG.severityBadgeClass(a.severity)}">${FG.escapeHtml(a.severity)}</span></td>
+              <td>
+                <span class="badge ${FG.statusBadgeClass(a.status)}">${FG.escapeHtml(a.status)}</span>
+                ${a.assigned_officer_name ? `<div class="form-hint">${FG.escapeHtml(a.assigned_officer_name)}</div>` : ""}
+              </td>
+              <td><div style="font-size:11.5px;color:var(--fg-text-muted);max-width:170px;">${FG.escapeHtml(a.notification_status)}</div></td>
+              <td>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="viewAlert('${FG.escapeHtml(a.alert_id)}')">Details</button>
+                  ${a.status === "New" ? `<button type="button" class="btn btn-primary btn-sm" onclick="ackAlert('${FG.escapeHtml(a.alert_id)}')">Ack</button>` : ""}
+                  ${!isResolved ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openAssign('${FG.escapeHtml(a.alert_id)}')">Assign</button>` : ""}
+                  ${!isResolved ? `<button type="button" class="btn btn-outline-danger btn-sm" onclick="resolveAlert('${FG.escapeHtml(a.alert_id)}')">Resolve</button>` : ""}
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join("");
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  async function viewAlert(alertId) {
+    try {
+      const { alert } = await FG.apiFetch(`/api/alerts/${encodeURIComponent(alertId)}`);
+      document.getElementById("alertModalTitle").textContent = `Alert ${alert.alert_id}`;
+      document.getElementById("alertModalBody").innerHTML = `
+        <img src="${FG.escapeHtml(alert.image_path)}" alt="Detection image" style="width:100%;max-height:280px;object-fit:cover;border-radius:6px;border:1px solid var(--fg-border);margin-bottom:14px;">
+        <div class="detail-list">
+          <div><div class="detail-label">Alert ID</div><div class="detail-value mono">${FG.escapeHtml(alert.alert_id)}</div></div>
+          <div><div class="detail-label">Monitoring Unit</div><div class="detail-value mono">${FG.escapeHtml(alert.unit_id)} (${FG.escapeHtml(alert.unit_name || "")})</div></div>
+          <div><div class="detail-label">Location</div><div class="detail-value">${FG.escapeHtml(alert.location)}</div></div>
+          <div><div class="detail-label">Detected At</div><div class="detail-value">${FG.escapeHtml(alert.detected_at)}</div></div>
+          <div><div class="detail-label">Confidence</div><div class="detail-value">${Number(alert.confidence).toFixed(1)}%</div></div>
+          <div><div class="detail-label">Severity / Status</div><div class="detail-value"><span class="badge ${FG.severityBadgeClass(alert.severity)}">${FG.escapeHtml(alert.severity)}</span> <span class="badge ${FG.statusBadgeClass(alert.status)}">${FG.escapeHtml(alert.status)}</span></div></div>
+          <div><div class="detail-label">Assigned Officer</div><div class="detail-value">${FG.escapeHtml(alert.assigned_officer_name || "Unassigned")}</div></div>
+          <div><div class="detail-label">Notification Status</div><div class="detail-value" style="font-size:12px;">${FG.escapeHtml(alert.notification_status)}</div></div>
+        </div>
+        <div class="form-group mt-12" style="margin-bottom:0;">
+          <label class="form-label" for="resolutionNotes">Officer Notes / Resolution Summary</label>
+          <textarea id="resolutionNotes" class="form-control" rows="2">${FG.escapeHtml(alert.notes || "")}</textarea>
+        </div>
+      `;
+
+      const footer = document.getElementById("alertModalFooter");
+      const btns = [`<button type="button" class="btn btn-secondary" onclick="FG.closeModal('alertDetailModal')">Close</button>`];
+      if (alert.status === "New") {
+        btns.push(`<button type="button" class="btn btn-primary" onclick="ackAlert('${FG.escapeHtml(alert.alert_id)}', true)">Acknowledge Alert</button>`);
+      }
+      if (alert.status !== "Resolved") {
+        btns.push(`<button type="button" class="btn btn-secondary" onclick="FG.closeModal('alertDetailModal');openAssign('${FG.escapeHtml(alert.alert_id)}')">Assign Officer</button>`);
+        btns.push(`<button type="button" class="btn btn-danger" onclick="resolveAlert('${FG.escapeHtml(alert.alert_id)}', true)">Mark as Resolved</button>`);
+      }
+      footer.innerHTML = btns.join("");
+      FG.openModal("alertDetailModal");
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  async function ackAlert(alertId, closeModal = false) {
+    try {
+      const res = await FG.apiFetch(`/api/alerts/${encodeURIComponent(alertId)}/acknowledge`, { method: "POST" });
+      FG.toast(res.message);
+      if (closeModal) FG.closeModal("alertDetailModal");
+      loadAlerts();
+      FG.refreshNotifications();
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  function openAssign(alertId) {
+    activeAssignAlertId = alertId;
+    document.getElementById("assignAlertIdLabel").textContent = alertId;
+    FG.openModal("assignModal");
+  }
+
+  async function resolveAlert(alertId, fromModal = false) {
+    const notesEl = document.getElementById("resolutionNotes");
+    const notes = fromModal && notesEl ? notesEl.value.trim() : "";
+    try {
+      const res = await FG.apiFetch(`/api/alerts/${encodeURIComponent(alertId)}/resolve`, {
+        method: "POST",
+        body: JSON.stringify({ notes }),
+      });
+      FG.toast(res.message);
+      if (fromModal) FG.closeModal("alertDetailModal");
+      loadAlerts();
+      FG.refreshNotifications();
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadAlerts();
+    if (FOCUS_ALERT) {
+      viewAlert(FOCUS_ALERT);
+    }
+
+    document.getElementById("alertSearch").addEventListener("input", loadAlerts);
+    document.getElementById("alertStatusFilter").addEventListener("change", loadAlerts);
+    document.getElementById("alertSeverityFilter").addEventListener("change", loadAlerts);
+    document.getElementById("resetAlertFilters").addEventListener("click", () => {
+      document.getElementById("alertSearch").value = "";
+      document.getElementById("alertStatusFilter").value = "All";
+      document.getElementById("alertSeverityFilter").value = "All";
+      loadAlerts();
+    });
+
+    document.getElementById("confirmAssignBtn").addEventListener("click", async () => {
+      if (!activeAssignAlertId) return;
+      const officerId = document.getElementById("assignOfficerSelect").value;
+      try {
+        const res = await FG.apiFetch(`/api/alerts/${encodeURIComponent(activeAssignAlertId)}/assign`, {
+          method: "POST",
+          body: JSON.stringify({ officer_id: officerId }),
+        });
+        FG.toast(res.message);
+        FG.closeModal("assignModal");
+        loadAlerts();
+      } catch (err) {
+        FG.toast(err.message, "error");
+      }
+    });
+  });
+</script>
+{% endblock %}

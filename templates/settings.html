@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid-2 mb-18">
+  <!-- Officer Account Information -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Officer Account Information</h2>
+        <p class="card-subtitle">Update your contact details stored in the department database</p>
+      </div>
+      <span class="badge badge-primary">{{ user.role }}</span>
+    </div>
+    <div class="card-body">
+      <form id="profileForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="profName">Full Name</label>
+            <input type="text" class="form-control" id="profName" value="{{ user.full_name }}" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profPhone">Phone Number</label>
+            <input type="text" class="form-control" id="profPhone" value="{{ user.phone or '' }}" placeholder="+91 ...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="text" class="form-control" value="{{ user.email }}" disabled>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Badge ID / Division</label>
+            <input type="text" class="form-control" value="{{ user.badge_id or 'N/A' }} — {{ user.division or '' }}" disabled>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Save Account Details</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification & Alert Preferences -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Notification &amp; Alert Preferences</h2>
+        <p class="card-subtitle">Persisted directly in SQLite system settings</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <form id="prefsForm">
+        <div class="toggle-row">
+          <div>
+            <div class="form-label">In-App Notifications</div>
+            <div class="form-hint">Display unread badge counts and alert dropdown notifications.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setInApp" {{ 'checked' if settings.get('in_app_notifications') == 'true' else '' }}>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="form-label">Audio Chime (Critical Alerts)</div>
+            <div class="form-hint">Optional subtle browser alert sound for incoming critical events.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setSound" {{ 'checked' if settings.get('sound_alert_enabled') == 'true' else '' }}>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="form-label">Daily Shift Summary Email</div>
+            <div class="form-hint">Preference flag for future departmental SMTP integration.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setEmail" {{ 'checked' if settings.get('email_digest_enabled') == 'true' else '' }}>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        {% if session.get('user_role') == 'Administrator' %}
+        <div class="toggle-row">
+          <div>
+            <div class="form-label">WhatsApp Integration Placeholder</div>
+            <div class="form-hint">Reserved for future approved WhatsApp Business API. No live messages sent in Demo Mode.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setWhatsapp" {{ 'checked' if settings.get('whatsapp_integration_enabled') == 'true' else '' }}>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        {% endif %}
+
+        <div class="form-row mt-12">
+          <div class="form-group">
+            <label class="form-label" for="setMinSeverity">Minimum Alert Severity</label>
+            <select id="setMinSeverity" class="form-control">
+              {% for sev in ['Low', 'Medium', 'High', 'Critical'] %}
+              <option value="{{ sev }}" {{ 'selected' if settings.get('min_alert_severity') == sev else '' }}>{{ sev }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setRefresh">Dashboard Refresh (seconds)</label>
+            <input type="number" id="setRefresh" class="form-control" min="10" max="300" value="{{ settings.get('refresh_interval_seconds', '30') }}">
+          </div>
+        </div>
+
+        {% if session.get('user_role') == 'Administrator' %}
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="setConfidence">AI Confidence Threshold (%)</label>
+            <input type="number" id="setConfidence" class="form-control" min="50" max="99" value="{{ settings.get('confidence_threshold', '75') }}">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setHeartbeat">Offline Timeout (minutes)</label>
+            <input type="number" id="setHeartbeat" class="form-control" min="5" max="120" value="{{ settings.get('heartbeat_timeout_minutes', '15') }}">
+          </div>
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary btn-sm">Save Preferences</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% if session.get('user_role') == 'Administrator' %}
+<!-- Administrator Demo Mode Simulation Panel -->
+<div class="card mb-18">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Administrator Demo Mode Simulator</h2>
+      <p class="card-subtitle">Generate a realistic simulated elephant detection event for hackathon demonstration</p>
+    </div>
+    <span class="badge badge-warning">Admin Only • Demo Mode</span>
+  </div>
+  <div class="card-body">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--fg-text-muted);">
+      Clicking <strong>Simulate Elephant Detection</strong> creates a new detection event, raises a wildlife alert, records an incident, adds an unread notification, and updates the dashboard KPIs and map marker.
+    </p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <select id="simUnitSelect" class="form-control" style="max-width:300px;">
+        <option value="">Random Active Monitoring Unit</option>
+        {% for u in units %}
+          {% if u.status == 'active' %}
+          <option value="{{ u.unit_id }}">{{ u.unit_id }} — {{ u.name }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+      <button type="button" class="btn btn-primary" id="adminSimBtn">Simulate Elephant Detection</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- System Info & Device Config -->
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">System Information</h2>
+    </div>
+    <div class="card-body">
+      <div class="detail-list">
+        <div><div class="detail-label">Application</div><div class="detail-value">{{ app_name }}</div></div>
+        <div><div class="detail-label">Project ID</div><div class="detail-value mono">{{ project_id }}</div></div>
+        <div><div class="detail-label">Main Project ID</div><div class="detail-value mono">{{ main_project_id }}</div></div>
+        <div><div class="detail-label">Operating Mode</div><div class="detail-value">{{ 'Demo Mode (Simulated Data)' if demo_mode else 'Live Production' }}</div></div>
+        <div><div class="detail-label">Division</div><div class="detail-value">{{ settings.get('division_name', 'Nilgiris Forest Division') }}</div></div>
+        <div><div class="detail-label">Deterrent Policy</div><div class="detail-value" style="font-size:12px;">Autonomous local safety cycle only</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Device Configuration Reference</h2>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Unit ID</th>
+            <th>Platform</th>
+            <th>Camera</th>
+            <th>AI Model</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in units %}
+          <tr>
+            <td class="mono" style="font-weight:600;">{{ u.unit_id }}</td>
+            <td>{{ u.hardware_model }}</td>
+            <td>{{ u.camera_model }}</td>
+            <td class="mono">{{ u.ai_model }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.getElementById("profileForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const res = await FG.apiFetch("/api/settings/profile", {
+        method: "POST",
+        body: JSON.stringify({
+          full_name: document.getElementById("profName").value.trim(),
+          phone: document.getElementById("profPhone").value.trim(),
+        }),
+      });
+      FG.toast(res.message);
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  });
+
+  document.getElementById("prefsForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+      in_app_notifications: document.getElementById("setInApp").checked ? "true" : "false",
+      sound_alert_enabled: document.getElementById("setSound").checked ? "true" : "false",
+      email_digest_enabled: document.getElementById("setEmail").checked ? "true" : "false",
+      min_alert_severity: document.getElementById("setMinSeverity").value,
+      refresh_interval_seconds: document.getElementById("setRefresh").value,
+    };
+    const waEl = document.getElementById("setWhatsapp");
+    if (waEl) payload.whatsapp_integration_enabled = waEl.checked ? "true" : "false";
+    const confEl = document.getElementById("setConfidence");
+    if (confEl) payload.confidence_threshold = confEl.value;
+    const hbEl = document.getElementById("setHeartbeat");
+    if (hbEl) payload.heartbeat_timeout_minutes = hbEl.value;
+
+    try {
+      const res = await FG.apiFetch("/api/settings", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      FG.toast(res.message);
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  });
+
+  const adminSimBtn = document.getElementById("adminSimBtn");
+  if (adminSimBtn) {
+    adminSimBtn.addEventListener("click", async () => {
+      adminSimBtn.disabled = true;
+      adminSimBtn.textContent = "Simulating...";
+      try {
+        const unitId = document.getElementById("simUnitSelect").value;
+        const res = await FG.apiFetch("/api/demo/simulate-detection", {
+          method: "POST",
+          body: JSON.stringify({ unit_id: unitId }),
+        });
+        FG.toast(`${res.message} Alert: ${res.alert_id}`, "warning");
+        FG.refreshNotifications();
+      } catch (err) {
+        FG.toast(err.message, "error");
+      } finally {
+        adminSimBtn.disabled = false;
+        adminSimBtn.textContent = "Simulate Elephant Detection";
+      }
+    });
+  }
+</script>
+{% endblock %}

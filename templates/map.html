@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+<div class="section-toolbar">
+  <div class="filter-bar">
+    <label for="mapStatusFilter" class="form-label" style="margin:0;">Filter by Status:</label>
+    <select id="mapStatusFilter" class="form-control">
+      <option value="all">All Units</option>
+      <option value="active">Active (Normal)</option>
+      <option value="detected">Elephant Detected (Alert)</option>
+      <option value="maintenance">Maintenance Required</option>
+      <option value="offline">Offline</option>
+    </select>
+  </div>
+  <span class="badge badge-warning">Simulated Boundary Coordinates • Demo Mode</span>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Deployed Monitoring Unit Locations (OpenStreetMap)</h2>
+      <p class="card-subtitle">Click any coloured marker to view unit status, battery, connectivity, and last detection time.</p>
+    </div>
+    <div class="map-legend">
+      <span class="legend-item"><span class="legend-dot green"></span>Active unit</span>
+      <span class="legend-item"><span class="legend-dot red"></span>Elephant detected</span>
+      <span class="legend-item"><span class="legend-dot yellow"></span>Maintenance required</span>
+      <span class="legend-item"><span class="legend-dot grey"></span>Offline unit</span>
+    </div>
+  </div>
+  <div id="boundaryMap" class="map-container"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const FOCUS_UNIT = {{ focus_unit|tojson }};
+  let allUnits = [];
+  let map;
+  let markersLayer;
+
+  function colorForMarker(status) {
+    if (status === "detected") return "#DC2626";
+    if (status === "maintenance") return "#D97706";
+    if (status === "offline") return "#6B7280";
+    return "#16A34A";
+  }
+
+  function labelForMarker(status) {
+    if (status === "detected") return "Elephant Detected";
+    if (status === "maintenance") return "Maintenance Required";
+    if (status === "offline") return "Offline";
+    return "Active";
+  }
+
+  function renderMarkers(filterVal) {
+    markersLayer.clearLayers();
+    const filtered = allUnits.filter((u) => filterVal === "all" || u.marker_status === filterVal);
+
+    const bounds = [];
+    filtered.forEach((u) => {
+      const marker = L.circleMarker([u.latitude, u.longitude], {
+        radius: u.marker_status === "detected" ? 11 : 9,
+        fillColor: colorForMarker(u.marker_status),
+        color: "#FFFFFF",
+        weight: 2.5,
+        fillOpacity: 0.96,
+      });
+
+      const popupHtml = `
+        <div style="min-width:220px;font-family:Inter,sans-serif;font-size:12.5px;line-height:1.45;">
+          <div style="font-weight:700;color:#245C3A;font-size:13.5px;margin-bottom:2px;">${FG.escapeHtml(u.unit_id)}</div>
+          <div style="color:#4B5563;margin-bottom:8px;">${FG.escapeHtml(u.location)}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-bottom:10px;">
+            <div><strong>Status:</strong> ${labelForMarker(u.marker_status)}</div>
+            <div><strong>Battery:</strong> ${u.battery_pct}%</div>
+            <div><strong>Camera:</strong> ${FG.escapeHtml(u.camera_status)}</div>
+            <div><strong>Network:</strong> ${FG.escapeHtml(u.connectivity_status)}</div>
+          </div>
+          <div style="font-size:11.5px;color:#6B7280;margin-bottom:10px;">
+            Last detection: ${FG.escapeHtml(u.last_detection || "None recorded")}
+          </div>
+          <div style="display:flex;gap:6px;">
+            <a href="/devices?unit=${encodeURIComponent(u.unit_id)}" style="background:#245C3A;color:#fff;padding:5px 10px;border-radius:4px;text-decoration:none;font-weight:500;">View Unit Details</a>
+            <a href="/monitoring?unit=${encodeURIComponent(u.unit_id)}" style="border:1px solid #CBD3CC;color:#1F2937;padding:5px 10px;border-radius:4px;text-decoration:none;">Live Feed</a>
+          </div>
+        </div>
+      `;
+
+      marker.bindPopup(popupHtml).addTo(markersLayer);
+      bounds.push([u.latitude, u.longitude]);
+
+      if (FOCUS_UNIT && u.unit_id === FOCUS_UNIT) {
+        map.setView([u.latitude, u.longitude], 13);
+        marker.openPopup();
+      }
+    });
+
+    if (!FOCUS_UNIT && bounds.length > 0) {
+      map.fitBounds(bounds, { padding: [48, 48], maxZoom: 13 });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    map = L.map("boundaryMap").setView([11.575, 76.59], 11);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+      maxZoom: 18,
+    }).addTo(map);
+    markersLayer = L.layerGroup().addTo(map);
+
+    try {
+      const data = await FG.apiFetch("/api/units");
+      allUnits = data.units;
+      renderMarkers("all");
+    } catch (err) {
+      FG.toast("Failed to load monitoring unit locations.", "error");
+    }
+
+    document.getElementById("mapStatusFilter").addEventListener("change", (e) => {
+      renderMarkers(e.target.value);
+    });
+  });
+</script>
+{% endblock %}

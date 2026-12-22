@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="section-toolbar">
+  <div class="filter-bar">
+    <label for="unitSelector" class="form-label" style="margin:0;">Monitoring Unit:</label>
+    <select id="unitSelector" class="form-control">
+      {% for u in units %}
+      <option value="{{ u.unit_id }}" {{ 'selected' if u.unit_id == selected_unit_id else '' }}>
+        {{ u.unit_id }} — {{ u.name }} ({{ u.status|capitalize }})
+      </option>
+      {% endfor %}
+    </select>
+    <button type="button" class="btn btn-secondary btn-sm" id="refreshFeedBtn">Refresh Feed</button>
+  </div>
+  <span class="badge badge-warning">Simulated Camera Feed • Demo Mode</span>
+</div>
+
+<div class="grid-main-side mb-18">
+  <!-- Main Camera Feed Viewport -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title" id="feedUnitTitle">Loading unit...</h2>
+        <p class="card-subtitle" id="feedUnitLocation">--</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge badge-grey" id="feedLiveBadge">--</span>
+        <button type="button" class="btn btn-primary btn-sm" id="viewSnapshotBtn">View Detection Snapshot</button>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="camera-viewport" id="cameraViewport">
+        <img id="feedImage" src="/static/images/camera-clear-boundary.png" alt="Simulated forest boundary camera feed">
+
+        <div class="camera-top-overlay">
+          <span class="cam-chip live" id="camStatusChip">LIVE • DEMO</span>
+          <span class="cam-chip sim" id="camModeChip">SIMULATED FOOTAGE</span>
+        </div>
+
+        <div class="detection-bbox" id="detectionBbox">
+          <span class="bbox-label" id="bboxLabel">Elephant 0.0%</span>
+        </div>
+
+        <div class="offline-banner-overlay" id="offlineOverlay">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:8px;"><path d="M1 1l22 22"/><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M23 7l-7 5 7 5V7z"/></svg>
+          <div style="font-size:15px;font-weight:600;">Camera Offline</div>
+          <div style="font-size:12.5px;color:#D1D5DB;margin-top:4px;">No heartbeat received from Raspberry Pi 5 monitoring unit.</div>
+        </div>
+
+        <div class="camera-bottom-overlay">
+          <span class="cam-chip mono" id="camUnitStamp">--</span>
+          <span class="cam-chip mono" id="camTimeStamp">--</span>
+        </div>
+      </div>
+
+      <div class="info-banner info mt-12">
+        <strong>Hardware Integration Ready:</strong> Prepared for live Raspberry Pi 5 Low-Light IR camera relay via <span class="mono">POST /api/device/detection</span> and <span class="mono">POST /api/device/camera-feed</span>. Prototype uses clearly labelled sample wildlife images.
+      </div>
+    </div>
+  </div>
+
+  <!-- Unit Telemetry Panel -->
+  <div style="display:flex;flex-direction:column;gap:18px;">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Active Detection &amp; Unit Telemetry</h2>
+      </div>
+      <div class="card-body">
+        <div class="detail-list">
+          <div>
+            <div class="detail-label">Unique Unit ID</div>
+            <div class="detail-value mono" id="metaUnitId">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Camera Status</div>
+            <div class="detail-value" id="metaCameraStatus">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Detection Confidence</div>
+            <div class="detail-value" id="metaConfidence">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Detection Date &amp; Time</div>
+            <div class="detail-value" id="metaDetectedAt">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Battery Level</div>
+            <div class="detail-value" id="metaBattery">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Solar Status</div>
+            <div class="detail-value" id="metaSolar">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Connectivity</div>
+            <div class="detail-value" id="metaConnectivity">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Edge AI Model</div>
+            <div class="detail-value" id="metaAiModel">--</div>
+          </div>
+        </div>
+
+        <div id="activeAlertLinkWrap" style="margin-top:16px;display:none;">
+          <a id="activeAlertLink" href="#" class="btn btn-outline-danger btn-sm" style="width:100%;">Review Linked Wildlife Alert</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Recent Detection Snapshots</h2>
+      </div>
+      <div class="card-body">
+        <div class="snapshot-grid" id="snapshotGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Snapshot Modal -->
+<div class="modal-backdrop" id="snapshotModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="snapshotModalTitle">Detection Snapshot</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('snapshotModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <img id="snapshotModalImg" src="" alt="Detection snapshot" style="width:100%;border-radius:6px;border:1px solid var(--fg-border);">
+      <div class="detail-list mt-12" id="snapshotModalMeta"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="FG.closeModal('snapshotModal')">Close</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let currentFeed = null;
+
+  function openSnapshot(title, imgUrl, info) {
+    document.getElementById("snapshotModalTitle").textContent = title;
+    document.getElementById("snapshotModalImg").src = imgUrl;
+    document.getElementById("snapshotModalMeta").innerHTML = info;
+    FG.openModal("snapshotModal");
+  }
+
+  async function loadUnitFeed(unitId) {
+    try {
+      const data = await FG.apiFetch(`/api/monitoring/${encodeURIComponent(unitId)}`);
+      currentFeed = data;
+      const { unit, feed, snapshots } = data;
+
+      document.getElementById("feedUnitTitle").textContent = `${unit.unit_id} — ${unit.name}`;
+      document.getElementById("feedUnitLocation").textContent = unit.location;
+
+      const viewport = document.getElementById("cameraViewport");
+      const offlineOverlay = document.getElementById("offlineOverlay");
+      const bbox = document.getElementById("detectionBbox");
+      const liveBadge = document.getElementById("feedLiveBadge");
+      const statusChip = document.getElementById("camStatusChip");
+
+      document.getElementById("feedImage").src = feed.image_path;
+      document.getElementById("camUnitStamp").textContent = `${unit.unit_id} | ${unit.hardware_model}`;
+      document.getElementById("camTimeStamp").textContent = feed.detected_at || unit.last_communication || "--";
+      document.getElementById("camModeChip").textContent = `${feed.camera_mode.toUpperCase()} • SIMULATED`;
+
+      if (!feed.is_online) {
+        viewport.classList.add("offline");
+        offlineOverlay.classList.add("visible");
+        bbox.classList.remove("visible");
+        liveBadge.className = "badge badge-offline";
+        liveBadge.textContent = "Offline";
+        statusChip.className = "cam-chip offline";
+        statusChip.textContent = "OFFLINE";
+      } else {
+        viewport.classList.remove("offline");
+        offlineOverlay.classList.remove("visible");
+        liveBadge.className = "badge badge-active";
+        liveBadge.textContent = "Live (Simulated)";
+        statusChip.className = "cam-chip live";
+        statusChip.textContent = "LIVE • DEMO";
+
+        if (feed.has_detection) {
+          bbox.style.left = `${feed.bbox.x}%`;
+          bbox.style.top = `${feed.bbox.y}%`;
+          bbox.style.width = `${feed.bbox.w}%`;
+          bbox.style.height = `${feed.bbox.h}%`;
+          document.getElementById("bboxLabel").textContent = `${feed.species} • ${Number(feed.confidence).toFixed(1)}%`;
+          bbox.classList.add("visible");
+        } else {
+          bbox.classList.remove("visible");
+        }
+      }
+
+      document.getElementById("metaUnitId").textContent = unit.unit_id;
+      document.getElementById("metaCameraStatus").innerHTML = `<span class="badge ${FG.statusBadgeClass(unit.camera_status)}">${FG.escapeHtml(unit.camera_status)}</span>`;
+      document.getElementById("metaConfidence").textContent = feed.has_detection ? `${Number(feed.confidence).toFixed(1)}% (Elephant)` : "No active detection";
+      document.getElementById("metaDetectedAt").textContent = feed.detected_at || "No recent detection";
+      document.getElementById("metaBattery").textContent = `${unit.battery_pct}% (LiFePO4)`;
+      document.getElementById("metaSolar").textContent = unit.solar_status;
+      document.getElementById("metaConnectivity").textContent = unit.connectivity_status;
+      document.getElementById("metaAiModel").textContent = unit.ai_model;
+
+      const linkWrap = document.getElementById("activeAlertLinkWrap");
+      if (feed.active_alert) {
+        linkWrap.style.display = "block";
+        document.getElementById("activeAlertLink").href = `/alerts?alert=${encodeURIComponent(feed.active_alert.alert_id)}`;
+        document.getElementById("activeAlertLink").textContent = `Review Active Alert ${feed.active_alert.alert_id}`;
+      } else {
+        linkWrap.style.display = "none";
+      }
+
+      const snapGrid = document.getElementById("snapshotGrid");
+      if (!snapshots.length) {
+        snapGrid.innerHTML = `<div class="form-hint" style="grid-column:1/-1;">No snapshots available for this unit.</div>`;
+      } else {
+        snapGrid.innerHTML = snapshots
+          .map(
+            (s) => `
+            <div class="snapshot-card" data-code="${FG.escapeHtml(s.event_code)}" data-img="${FG.escapeHtml(s.image_path)}" data-conf="${Number(s.confidence).toFixed(1)}" data-time="${FG.escapeHtml(s.detected_at)}" data-mode="${FG.escapeHtml(s.camera_mode)}">
+              <img src="${FG.escapeHtml(s.image_path)}" alt="${FG.escapeHtml(s.event_code)}">
+              <div class="snapshot-meta">
+                <strong>${Number(s.confidence).toFixed(1)}%</strong> • ${FG.escapeHtml(s.camera_mode)}<br>
+                <span>${FG.escapeHtml(s.detected_at.slice(5, 16))}</span>
+              </div>
+            </div>`
+          )
+          .join("");
+        snapGrid.querySelectorAll(".snapshot-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            openSnapshot(
+              `Snapshot ${card.dataset.code} (Simulated)`,
+              card.dataset.img,
+              `<div><div class="detail-label">Confidence</div><div class="detail-value">${card.dataset.conf}%</div></div>
+               <div><div class="detail-label">Camera Mode</div><div class="detail-value">${FG.escapeHtml(card.dataset.mode)}</div></div>
+               <div><div class="detail-label">Timestamp</div><div class="detail-value">${FG.escapeHtml(card.dataset.time)}</div></div>
+               <div><div class="detail-label">Unit ID</div><div class="detail-value mono">${FG.escapeHtml(unit.unit_id)}</div></div>`
+            );
+          });
+        });
+      }
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const selector = document.getElementById("unitSelector");
+    if (selector.value) loadUnitFeed(selector.value);
+
+    selector.addEventListener("change", () => loadUnitFeed(selector.value));
+    document.getElementById("refreshFeedBtn").addEventListener("click", () => {
+      loadUnitFeed(selector.value);
+      FG.toast("Camera feed refreshed.");
+    });
+    document.getElementById("viewSnapshotBtn").addEventListener("click", () => {
+      if (!currentFeed) return;
+      const { unit, feed } = currentFeed;
+      openSnapshot(
+        `Latest Snapshot — ${unit.unit_id}`,
+        feed.snapshot_url,
+        `<div><div class="detail-label">Location</div><div class="detail-value">${FG.escapeHtml(unit.location)}</div></div>
+         <div><div class="detail-label">Confidence</div><div class="detail-value">${feed.confidence ? Number(feed.confidence).toFixed(1) + "%" : "N/A"}</div></div>
+         <div><div class="detail-label">Timestamp</div><div class="detail-value">${FG.escapeHtml(feed.detected_at || "--")}</div></div>
+         <div><div class="detail-label">Notice</div><div class="detail-value">Simulated Demo Image</div></div>`
+      );
+    });
+  });
+</script>
+{% endblock %}

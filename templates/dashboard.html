@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+<div class="section-toolbar">
+  <div class="info-banner demo" style="flex:1;min-width:260px;">
+    <strong>Demo Mode Active:</strong> Displaying simulated monitoring data for 6 boundary units until physical Raspberry Pi 5 units are connected.
+  </div>
+  {% if session.get('user_role') == 'Administrator' %}
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button type="button" class="btn btn-primary" id="simulateDetectionBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Simulate Elephant Detection
+    </button>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Six Summary KPI Cards -->
+<section class="kpi-grid" aria-label="Dashboard summary metrics">
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Total Monitoring Units</span>
+      <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiTotalUnits">{{ kpis.total_units }}</div>
+    <div class="form-hint">Deployed boundary units</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Active Units</span>
+      <span class="kpi-icon active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiActiveUnits">{{ kpis.active_units }}</div>
+    <div class="form-hint">Reporting normally</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Elephant Detections Today</span>
+      <span class="kpi-icon warning"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiDetectionsToday">{{ kpis.detections_today }}</div>
+    <div class="form-hint">AI camera events today</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Active Wildlife Alerts</span>
+      <span class="kpi-icon critical"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiActiveAlerts">{{ kpis.active_alerts }}</div>
+    <div class="form-hint">Unresolved alerts</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Average Battery Level</span>
+      <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiAvgBattery">{{ kpis.avg_battery }}%</div>
+    <div class="form-hint">LiFePO4 solar fleet avg</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Offline Units</span>
+      <span class="kpi-icon grey"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiOfflineUnits">{{ kpis.offline_units }}</div>
+    <div class="form-hint">Attention required</div>
+  </div>
+</section>
+
+<!-- Row 1: Trend Chart & Forest Boundary Map Preview -->
+<section class="grid-main-side mb-18">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Elephant Detection Trend (Last 7 Days)</h2>
+        <p class="card-subtitle">Daily AI-confirmed boundary detections across all sectors</p>
+      </div>
+      <a href="{{ url_for('views.reports') }}" class="btn btn-secondary btn-sm">Full Reports</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Forest Boundary Map Preview</h2>
+        <p class="card-subtitle">Simulated sector marker positions</p>
+      </div>
+      <a href="{{ url_for('views.boundary_map') }}" class="btn btn-secondary btn-sm">Open Map</a>
+    </div>
+    <div id="dashboardMap" class="map-preview"></div>
+    <div style="padding:10px 14px;border-top:1px solid var(--fg-border);">
+      <div class="map-legend">
+        <span class="legend-item"><span class="legend-dot green"></span>Active</span>
+        <span class="legend-item"><span class="legend-dot red"></span>Elephant Detected</span>
+        <span class="legend-item"><span class="legend-dot yellow"></span>Maintenance</span>
+        <span class="legend-item"><span class="legend-dot grey"></span>Offline</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Row 2: Recent Wildlife Alerts & Monitoring Unit Status -->
+<section class="grid-main-side mb-18">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Recent Wildlife Alerts</h2>
+        <p class="card-subtitle">Latest elephant detections requiring awareness or action</p>
+      </div>
+      <a href="{{ url_for('views.alerts') }}" class="btn btn-secondary btn-sm">Manage Alerts</a>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Alert ID</th>
+            <th>Location</th>
+            <th>Confidence</th>
+            <th>Severity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="recentAlertsBody">
+          {% for a in recent_alerts %}
+          <tr class="{{ 'row-critical' if a.severity == 'Critical' and a.status != 'Resolved' else '' }}">
+            <td>
+              <a href="{{ url_for('views.alerts', alert=a.alert_id) }}" class="mono" style="font-weight:600;">{{ a.alert_id }}</a>
+              <div class="form-hint">{{ a.unit_id }}</div>
+            </td>
+            <td>
+              <div>{{ a.location }}</div>
+              <div class="form-hint">{{ a.detected_at }}</div>
+            </td>
+            <td><strong>{{ '%.1f'|format(a.confidence) }}%</strong></td>
+            <td><span class="badge badge-{{ a.severity|lower }}">{{ a.severity }}</span></td>
+            <td><span class="badge badge-{{ a.status|lower|replace(' ', '-') }}">{{ a.status }}</span></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" style="text-align:center;color:var(--fg-text-muted);padding:24px;">No wildlife alerts recorded.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Monitoring Unit Status</h2>
+        <p class="card-subtitle">Live health snapshot of 6 boundary units</p>
+      </div>
+      <a href="{{ url_for('views.devices') }}" class="btn btn-secondary btn-sm">All Devices</a>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Battery</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in units %}
+          <tr>
+            <td>
+              <a href="{{ url_for('views.devices', unit=u.unit_id) }}" style="font-weight:600;color:var(--fg-text);">{{ u.unit_id }}</a>
+              <div class="form-hint">{{ u.name }}</div>
+            </td>
+            <td>
+              <div class="battery-meter">
+                <div class="battery-bar">
+                  <div class="battery-fill {{ 'low' if u.battery_pct < 25 else ('warn' if u.battery_pct < 50 else '') }}" style="width:{{ u.battery_pct }}%;"></div>
+                </div>
+                <span class="mono">{{ u.battery_pct }}%</span>
+              </div>
+            </td>
+            <td>
+              {% if u.status == 'offline' %}
+                <span class="badge badge-offline">Offline</span>
+              {% elif u.open_alerts > 0 %}
+                <span class="badge badge-critical">Alert Active</span>
+              {% elif u.status == 'maintenance' %}
+                <span class="badge badge-maintenance">Maintenance</span>
+              {% else %}
+                <span class="badge badge-active">Active</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Row 3: Recent System Activities -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Recent System Activities</h2>
+      <p class="card-subtitle">Audit log of detections, officer actions, and connectivity events</p>
+    </div>
+  </div>
+  <div class="card-body compact">
+    <ul class="activity-list">
+      {% for act in activities %}
+      <li class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <div class="activity-text"><strong>{{ act.actor_name }}</strong> — {{ act.summary }}</div>
+          <div class="activity-meta">{{ act.action_type }}{% if act.unit_id %} • {{ act.unit_id }}{% endif %} • {{ act.created_at }}</div>
+        </div>
+      </li>
+      {% else %}
+      <li class="activity-item"><div class="form-hint">No recent activity logged.</div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  let trendChartInstance = null;
+  let previewMap = null;
+  let previewMarkers = null;
+
+  function markerColor(status) {
+    if (status === "detected") return "#DC2626";
+    if (status === "maintenance") return "#D97706";
+    if (status === "offline") return "#6B7280";
+    return "#16A34A";
+  }
+
+  async function loadDashboardData() {
+    try {
+      const [summary, unitData] = await Promise.all([
+        FG.apiFetch("/api/dashboard/summary"),
+        FG.apiFetch("/api/units"),
+      ]);
+
+      document.getElementById("kpiTotalUnits").textContent = summary.kpis.total_units;
+      document.getElementById("kpiActiveUnits").textContent = summary.kpis.active_units;
+      document.getElementById("kpiDetectionsToday").textContent = summary.kpis.detections_today;
+      document.getElementById("kpiActiveAlerts").textContent = summary.kpis.active_alerts;
+      document.getElementById("kpiAvgBattery").textContent = summary.kpis.avg_battery + "%";
+      document.getElementById("kpiOfflineUnits").textContent = summary.kpis.offline_units;
+
+      const ctx = document.getElementById("trendChart");
+      if (ctx) {
+        if (trendChartInstance) trendChartInstance.destroy();
+        trendChartInstance = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: summary.trend.labels,
+            datasets: [{
+              label: "Elephant Detections",
+              data: summary.trend.values,
+              borderColor: "#245C3A",
+              backgroundColor: "rgba(36, 92, 58, 0.10)",
+              borderWidth: 2,
+              tension: 0.3,
+              fill: true,
+              pointBackgroundColor: "#245C3A",
+              pointRadius: 4,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#EEF1EE" } },
+              x: { grid: { display: false } },
+            },
+          },
+        });
+      }
+
+      if (!previewMap) {
+        previewMap = L.map("dashboardMap", { scrollWheelZoom: false }).setView([11.575, 76.59], 11);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap",
+          maxZoom: 18,
+        }).addTo(previewMap);
+        previewMarkers = L.layerGroup().addTo(previewMap);
+      }
+
+      previewMarkers.clearLayers();
+      unitData.units.forEach((u) => {
+        L.circleMarker([u.latitude, u.longitude], {
+          radius: 8,
+          fillColor: markerColor(u.marker_status),
+          color: "#FFFFFF",
+          weight: 2,
+          fillOpacity: 0.95,
+        })
+          .bindPopup(`<strong>${FG.escapeHtml(u.unit_id)}</strong><br>${FG.escapeHtml(u.name)}<br>Battery: ${u.battery_pct}%`)
+          .addTo(previewMarkers);
+      });
+    } catch (err) {
+      console.error("Dashboard load error:", err);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadDashboardData();
+
+    const simBtn = document.getElementById("simulateDetectionBtn");
+    if (simBtn) {
+      simBtn.addEventListener("click", async () => {
+        simBtn.disabled = true;
+        simBtn.textContent = "Simulating...";
+        try {
+          const res = await FG.apiFetch("/api/demo/simulate-detection", { method: "POST", body: JSON.stringify({}) });
+          FG.toast(`${res.message} (${res.alert_id})`, "warning");
+          FG.refreshNotifications();
+          setTimeout(() => window.location.reload(), 900);
+        } catch (err) {
+          FG.toast(err.message, "error");
+          simBtn.disabled = false;
+          simBtn.textContent = "Simulate Elephant Detection";
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}
