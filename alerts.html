@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildlife Alerts — FORESTGUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="static/images/forestguard-logo.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+  
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="static/images/forestguard-logo.svg" alt="FORESTGUARD logo">
+        <div>
+          <div class="brand-title">FORESTGUARD</div>
+          <div class="brand-sub">Early Warning System</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-label">Monitoring</div>
+
+        <a href="dashboard.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="monitoring.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Live Monitoring</span>
+        </a>
+
+        <a href="map.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Forest Boundary Map</span>
+        </a>
+
+        <a href="alerts.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Wildlife Alerts</span>
+        </a>
+
+        <div class="nav-section-label">Operations</div>
+
+        <a href="devices.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+          <span>Device Management</span>
+        </a>
+
+        <a href="incidents.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Incident History</span>
+        </a>
+
+        <a href="reports.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports</span>
+        </a>
+
+        <a href="settings.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+
+        <a href="index.html" class="nav-link nav-link-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Project ID: <strong>FTM_SM_03_03</strong></div>
+        <div>Main ID: <strong>FTM_MP_03</strong></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title">Wildlife Alerts</h1>
+          
+          <span class="demo-pill" title="Showing simulated telemetry and alerts">Demo Mode</span>
+          
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-clock" id="liveClock">--</div>
+
+          <div class="notif-wrapper">
+            <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge " id="notifBadge">3</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div style="padding:18px;text-align:center;color:var(--fg-text-subtle);font-size:12.5px;">Loading notifications...</div>
+              </div>
+              <div style="padding:8px 14px;border-top:1px solid var(--fg-border);background:#FAFBF9;font-size:11px;color:var(--fg-text-subtle);">
+                WhatsApp API: Demo placeholder (no live messages sent).
+              </div>
+            </div>
+          </div>
+
+          <div class="officer-profile">
+            
+            <div class="officer-avatar">DR</div>
+            <div class="officer-meta">
+              <div class="officer-name">Dr. Kavitha Raman</div>
+              <div class="officer-role">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        
+          
+        
+
+        
+<div class="card mb-18">
+  <div class="card-body compact">
+    <div class="filter-bar">
+      <input type="search" id="alertSearch" class="form-control search-input" placeholder="Search by Alert ID, Unit ID, or location...">
+      <select id="alertStatusFilter" class="form-control">
+        <option value="All">All Statuses</option>
+        <option value="New">New</option>
+        <option value="Acknowledged">Acknowledged</option>
+        <option value="Under Investigation">Under Investigation</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <select id="alertSeverityFilter" class="form-control">
+        <option value="All">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <button type="button" class="btn btn-secondary btn-sm" id="resetAlertFilters">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Wildlife Alert Queue</h2>
+      <p class="card-subtitle">Acknowledge detections, assign responding officers, and record incident outcomes.</p>
+    </div>
+    <span class="badge badge-primary" id="alertCountBadge">0 alerts</span>
+  </div>
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Snapshot</th>
+          <th>Alert / Unit</th>
+          <th>Location &amp; Time</th>
+          <th>Confidence</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Notification</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="alertsTableBody">
+        <tr><td colspan="8" style="text-align:center;padding:24px;color:var(--fg-text-muted);">Loading alerts...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Alert Details & Actions Modal -->
+<div class="modal-backdrop" id="alertDetailModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="alertModalTitle">Alert Details</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('alertDetailModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="alertModalBody"></div>
+    <div class="modal-footer" id="alertModalFooter"></div>
+  </div>
+</div>
+
+<!-- Assign Officer Modal -->
+<div class="modal-backdrop" id="assignModal">
+  <div class="modal-dialog" style="max-width:440px;">
+    <div class="modal-header">
+      <h3 class="modal-title">Assign Responding Officer</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('assignModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 12px;font-size:13px;color:var(--fg-text-muted);">
+        Assign alert <strong class="mono" id="assignAlertIdLabel">--</strong> to a forest officer for field verification.
+      </p>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" for="assignOfficerSelect">Select Officer</label>
+        <select id="assignOfficerSelect" class="form-control">
+          
+          <option value="6">Arjun Nair (Forest Officer — Sathyamangalam North Range)</option>
+          
+          <option value="5">Dr. Kavitha Raman (Administrator — Sathyamangalam Tiger Reserve Division)</option>
+          
+          <option value="7">Meera Rajendran (Forest Officer — Bannari East Range)</option>
+          
+          <option value="8">Suresh Kumar (Forest Officer — Thalavady Border Range)</option>
+          
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="FG.closeModal('assignModal')">Cancel</button>
+      <button type="button" class="btn btn-primary" id="confirmAssignBtn">Assign Officer</button>
+    </div>
+  </div>
+</div>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="static/js/app.js"></script>
+  <script src="static/js/gh-pages-data.js"></script>
+<script src="static/js/gh-pages-shim.js"></script>
+  
+<script>
+  const FOCUS_ALERT = "";
+  let activeAssignAlertId = null;
+
+  async function loadAlerts() {
+    const q = document.getElementById("alertSearch").value.trim();
+    const status = document.getElementById("alertStatusFilter").value;
+    const severity = document.getElementById("alertSeverityFilter").value;
+
+    const params = new URLSearchParams({ q, status, severity });
+    try {
+      const data = await FG.apiFetch(`/api/alerts?${params.toString()}`);
+      const rows = data.alerts || [];
+      document.getElementById("alertCountBadge").textContent = `${rows.length} alert${rows.length === 1 ? "" : "s"}`;
+
+      const tbody = document.getElementById("alertsTableBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--fg-text-muted);">No matching alerts found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map((a) => {
+          const isCrit = a.severity === "Critical" && a.status !== "Resolved";
+          const isResolved = a.status === "Resolved";
+          return `
+            <tr class="${isCrit ? "row-critical" : ""}">
+              <td><img class="table-thumb" src="${FG.escapeHtml(a.image_path)}" alt="Detection snapshot"></td>
+              <td>
+                <div class="mono" style="font-weight:600;">${FG.escapeHtml(a.alert_id)}</div>
+                <div class="form-hint">${FG.escapeHtml(a.unit_id)}</div>
+              </td>
+              <td>
+                <div>${FG.escapeHtml(a.location)}</div>
+                <div class="form-hint">${FG.escapeHtml(a.detected_at)}</div>
+              </td>
+              <td><strong>${Number(a.confidence).toFixed(1)}%</strong></td>
+              <td><span class="badge ${FG.severityBadgeClass(a.severity)}">${FG.escapeHtml(a.severity)}</span></td>
+              <td>
+                <span class="badge ${FG.statusBadgeClass(a.status)}">${FG.escapeHtml(a.status)}</span>
+                ${a.assigned_officer_name ? `<div class="form-hint">${FG.escapeHtml(a.assigned_officer_name)}</div>` : ""}
+              </td>
+              <td><div style="font-size:11.5px;color:var(--fg-text-muted);max-width:170px;">${FG.escapeHtml(a.notification_status)}</div></td>
+              <td>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="viewAlert('${FG.escapeHtml(a.alert_id)}')">Details</button>
+                  ${a.status === "New" ? `<button type="button" class="btn btn-primary btn-sm" onclick="ackAlert('${FG.escapeHtml(a.alert_id)}')">Ack</button>` : ""}
+                  ${!isResolved ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openAssign('${FG.escapeHtml(a.alert_id)}')">Assign</button>` : ""}
+                  ${!isResolved ? `<button type="button" class="btn btn-outline-danger btn-sm" onclick="resolveAlert('${FG.escapeHtml(a.alert_id)}')">Resolve</button>` : ""}
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join("");
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  async function viewAlert(alertId) {
+    try {
+      const { alert } = await FG.apiFetch(`/api/alerts/${encodeURIComponent(alertId)}`);
+      document.getElementById("alertModalTitle").textContent = `Alert ${alert.alert_id}`;
+      document.getElementById("alertModalBody").innerHTML = `
+        <img src="${FG.escapeHtml(alert.image_path)}" alt="Detection image" style="width:100%;max-height:280px;object-fit:cover;border-radius:6px;border:1px solid var(--fg-border);margin-bottom:14px;">
+        <div class="detail-list">
+          <div><div class="detail-label">Alert ID</div><div class="detail-value mono">${FG.escapeHtml(alert.alert_id)}</div></div>
+          <div><div class="detail-label">Monitoring Unit</div><div class="detail-value mono">${FG.escapeHtml(alert.unit_id)} (${FG.escapeHtml(alert.unit_name || "")})</div></div>
+          <div><div class="detail-label">Location</div><div class="detail-value">${FG.escapeHtml(alert.location)}</div></div>
+          <div><div class="detail-label">Detected At</div><div class="detail-value">${FG.escapeHtml(alert.detected_at)}</div></div>
+          <div><div class="detail-label">Confidence</div><div class="detail-value">${Number(alert.confidence).toFixed(1)}%</div></div>
+          <div><div class="detail-label">Severity / Status</div><div class="detail-value"><span class="badge ${FG.severityBadgeClass(alert.severity)}">${FG.escapeHtml(alert.severity)}</span> <span class="badge ${FG.statusBadgeClass(alert.status)}">${FG.escapeHtml(alert.status)}</span></div></div>
+          <div><div class="detail-label">Assigned Officer</div><div class="detail-value">${FG.escapeHtml(alert.assigned_officer_name || "Unassigned")}</div></div>
+          <div><div class="detail-label">Notification Status</div><div class="detail-value" style="font-size:12px;">${FG.escapeHtml(alert.notification_status)}</div></div>
+        </div>
+        <div class="form-group mt-12" style="margin-bottom:0;">
+          <label class="form-label" for="resolutionNotes">Officer Notes / Resolution Summary</label>
+          <textarea id="resolutionNotes" class="form-control" rows="2">${FG.escapeHtml(alert.notes || "")}</textarea>
+        </div>
+      `;
+
+      const footer = document.getElementById("alertModalFooter");
+      const btns = [`<button type="button" class="btn btn-secondary" onclick="FG.closeModal('alertDetailModal')">Close</button>`];
+      if (alert.status === "New") {
+        btns.push(`<button type="button" class="btn btn-primary" onclick="ackAlert('${FG.escapeHtml(alert.alert_id)}', true)">Acknowledge Alert</button>`);
+      }
+      if (alert.status !== "Resolved") {
+        btns.push(`<button type="button" class="btn btn-secondary" onclick="FG.closeModal('alertDetailModal');openAssign('${FG.escapeHtml(alert.alert_id)}')">Assign Officer</button>`);
+        btns.push(`<button type="button" class="btn btn-danger" onclick="resolveAlert('${FG.escapeHtml(alert.alert_id)}', true)">Mark as Resolved</button>`);
+      }
+      footer.innerHTML = btns.join("");
+      FG.openModal("alertDetailModal");
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  async function ackAlert(alertId, closeModal = false) {
+    try {
+      const res = await FG.apiFetch(`/api/alerts/${encodeURIComponent(alertId)}/acknowledge`, { method: "POST" });
+      FG.toast(res.message);
+      if (closeModal) FG.closeModal("alertDetailModal");
+      loadAlerts();
+      FG.refreshNotifications();
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  function openAssign(alertId) {
+    activeAssignAlertId = alertId;
+    document.getElementById("assignAlertIdLabel").textContent = alertId;
+    FG.openModal("assignModal");
+  }
+
+  async function resolveAlert(alertId, fromModal = false) {
+    const notesEl = document.getElementById("resolutionNotes");
+    const notes = fromModal && notesEl ? notesEl.value.trim() : "";
+    try {
+      const res = await FG.apiFetch(`/api/alerts/${encodeURIComponent(alertId)}/resolve`, {
+        method: "POST",
+        body: JSON.stringify({ notes }),
+      });
+      FG.toast(res.message);
+      if (fromModal) FG.closeModal("alertDetailModal");
+      loadAlerts();
+      FG.refreshNotifications();
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadAlerts();
+    if (FOCUS_ALERT) {
+      viewAlert(FOCUS_ALERT);
+    }
+
+    document.getElementById("alertSearch").addEventListener("input", loadAlerts);
+    document.getElementById("alertStatusFilter").addEventListener("change", loadAlerts);
+    document.getElementById("alertSeverityFilter").addEventListener("change", loadAlerts);
+    document.getElementById("resetAlertFilters").addEventListener("click", () => {
+      document.getElementById("alertSearch").value = "";
+      document.getElementById("alertStatusFilter").value = "All";
+      document.getElementById("alertSeverityFilter").value = "All";
+      loadAlerts();
+    });
+
+    document.getElementById("confirmAssignBtn").addEventListener("click", async () => {
+      if (!activeAssignAlertId) return;
+      const officerId = document.getElementById("assignOfficerSelect").value;
+      try {
+        const res = await FG.apiFetch(`/api/alerts/${encodeURIComponent(activeAssignAlertId)}/assign`, {
+          method: "POST",
+          body: JSON.stringify({ officer_id: officerId }),
+        });
+        FG.toast(res.message);
+        FG.closeModal("assignModal");
+        loadAlerts();
+      } catch (err) {
+        FG.toast(err.message, "error");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

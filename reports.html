@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics — FORESTGUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="static/images/forestguard-logo.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+  
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="static/images/forestguard-logo.svg" alt="FORESTGUARD logo">
+        <div>
+          <div class="brand-title">FORESTGUARD</div>
+          <div class="brand-sub">Early Warning System</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-label">Monitoring</div>
+
+        <a href="dashboard.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="monitoring.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Live Monitoring</span>
+        </a>
+
+        <a href="map.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Forest Boundary Map</span>
+        </a>
+
+        <a href="alerts.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Wildlife Alerts</span>
+        </a>
+
+        <div class="nav-section-label">Operations</div>
+
+        <a href="devices.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+          <span>Device Management</span>
+        </a>
+
+        <a href="incidents.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Incident History</span>
+        </a>
+
+        <a href="reports.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports</span>
+        </a>
+
+        <a href="settings.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+
+        <a href="index.html" class="nav-link nav-link-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Project ID: <strong>FTM_SM_03_03</strong></div>
+        <div>Main ID: <strong>FTM_MP_03</strong></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title">Reports &amp; Analytics</h1>
+          
+          <span class="demo-pill" title="Showing simulated telemetry and alerts">Demo Mode</span>
+          
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-clock" id="liveClock">--</div>
+
+          <div class="notif-wrapper">
+            <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge " id="notifBadge">3</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div style="padding:18px;text-align:center;color:var(--fg-text-subtle);font-size:12.5px;">Loading notifications...</div>
+              </div>
+              <div style="padding:8px 14px;border-top:1px solid var(--fg-border);background:#FAFBF9;font-size:11px;color:var(--fg-text-subtle);">
+                WhatsApp API: Demo placeholder (no live messages sent).
+              </div>
+            </div>
+          </div>
+
+          <div class="officer-profile">
+            
+            <div class="officer-avatar">DR</div>
+            <div class="officer-meta">
+              <div class="officer-name">Dr. Kavitha Raman</div>
+              <div class="officer-role">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        
+          
+        
+
+        
+<div class="section-toolbar no-print">
+  <div>
+    <h2 style="margin:0;font-size:16px;font-weight:600;">Human–Wildlife Conflict Analytics Summary</h2>
+    <p class="form-hint" style="margin:2px 0 0;">Aggregated from SQLite detection events, incident records, and unit status telemetry.</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="#export-csv" class="btn btn-primary btn-sm">Download CSV Report</a>
+    <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print Report</button>
+  </div>
+</div>
+
+<!-- KPI Strip -->
+<section class="grid-3 mb-18" style="grid-template-columns:repeat(4, minmax(0, 1fr));">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Logged Detections (6M)</div>
+    <div class="kpi-value" id="rptTotalDetections">--</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Average Alert Response Time</div>
+    <div class="kpi-value" id="rptAvgResp">--</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Resolved / Unresolved</div>
+    <div class="kpi-value" id="rptResolvedRatio">--</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Device Availability</div>
+    <div class="kpi-value" id="rptAvailability">--</div>
+  </div>
+</section>
+
+<!-- Charts Row 1 -->
+<section class="grid-2 mb-18">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Daily Elephant Detections (Past 7 Days)</h3>
+        <p class="card-subtitle">Count of confirmed edge AI detections per day</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Weekly Detection Trend</h3>
+        <p class="card-subtitle">4-week rolling comparison across forest boundaries</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap"><canvas id="weeklyChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- Charts Row 2 -->
+<section class="grid-2 mb-18">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Monthly Detection Trends</h3>
+        <p class="card-subtitle">Six-month seasonal detection volume</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Most Frequently Affected Locations</h3>
+        <p class="card-subtitle">Boundary sectors ranked by detection count</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap"><canvas id="locationsChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- Charts Row 3 -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Resolved vs Unresolved Incidents</h3>
+        <p class="card-subtitle">Current case closure status</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap"><canvas id="resolutionChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Device Availability Statistics</h3>
+        <p class="card-subtitle">Active, maintenance, and offline unit proportions</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap"><canvas id="availabilityChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="static/js/app.js"></script>
+  <script src="static/js/gh-pages-data.js"></script>
+<script src="static/js/gh-pages-shim.js"></script>
+  
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const data = await FG.apiFetch("/api/reports/analytics");
+
+      document.getElementById("rptTotalDetections").textContent = data.summary.total_detections;
+      document.getElementById("rptAvgResp").textContent = `${data.summary.avg_response_time_mins} mins`;
+      document.getElementById("rptResolvedRatio").textContent = `${data.summary.resolved_incidents} / ${data.summary.unresolved_incidents}`;
+      document.getElementById("rptAvailability").textContent = `${data.summary.availability_pct}%`;
+
+      const baseGrid = { color: "#EEF1EE" };
+
+      new Chart(document.getElementById("dailyChart"), {
+        type: "bar",
+        data: {
+          labels: data.daily.labels,
+          datasets: [{
+            label: "Detections",
+            data: data.daily.values,
+            backgroundColor: "#245C3A",
+            borderRadius: 4,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: baseGrid }, x: { grid: { display: false } } },
+        },
+      });
+
+      new Chart(document.getElementById("weeklyChart"), {
+        type: "line",
+        data: {
+          labels: data.weekly.labels,
+          datasets: [{
+            label: "Weekly Detections",
+            data: data.weekly.values,
+            borderColor: "#3D7652",
+            backgroundColor: "rgba(61, 118, 82, 0.12)",
+            borderWidth: 2,
+            fill: true,
+            tension: 0.25,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: baseGrid }, x: { grid: { display: false } } },
+        },
+      });
+
+      new Chart(document.getElementById("monthlyChart"), {
+        type: "bar",
+        data: {
+          labels: data.monthly.labels,
+          datasets: [{
+            label: "Monthly Detections",
+            data: data.monthly.values,
+            backgroundColor: "#3D7652",
+            borderRadius: 4,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: baseGrid }, x: { grid: { display: false } } },
+        },
+      });
+
+      new Chart(document.getElementById("locationsChart"), {
+        type: "bar",
+        data: {
+          labels: data.locations.labels,
+          datasets: [{
+            label: "Detections",
+            data: data.locations.values,
+            backgroundColor: "#245C3A",
+            borderRadius: 4,
+          }],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: baseGrid }, y: { grid: { display: false } } },
+        },
+      });
+
+      new Chart(document.getElementById("resolutionChart"), {
+        type: "doughnut",
+        data: {
+          labels: data.resolution.labels,
+          datasets: [{
+            data: data.resolution.values,
+            backgroundColor: ["#16A34A", "#D97706"],
+            borderWidth: 2,
+            borderColor: "#FFFFFF",
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom" } },
+        },
+      });
+
+      new Chart(document.getElementById("availabilityChart"), {
+        type: "doughnut",
+        data: {
+          labels: data.device_availability.labels,
+          datasets: [{
+            data: data.device_availability.values,
+            backgroundColor: ["#16A34A", "#D97706", "#6B7280"],
+            borderWidth: 2,
+            borderColor: "#FFFFFF",
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom" } },
+        },
+      });
+    } catch (err) {
+      FG.toast("Failed to load analytics data.", "error");
+    }
+  });
+</script>
+
+</body>
+</html>

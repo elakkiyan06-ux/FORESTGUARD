@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Monitoring — FORESTGUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="static/images/forestguard-logo.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+  
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="static/images/forestguard-logo.svg" alt="FORESTGUARD logo">
+        <div>
+          <div class="brand-title">FORESTGUARD</div>
+          <div class="brand-sub">Early Warning System</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-label">Monitoring</div>
+
+        <a href="dashboard.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="monitoring.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Live Monitoring</span>
+        </a>
+
+        <a href="map.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Forest Boundary Map</span>
+        </a>
+
+        <a href="alerts.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Wildlife Alerts</span>
+        </a>
+
+        <div class="nav-section-label">Operations</div>
+
+        <a href="devices.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+          <span>Device Management</span>
+        </a>
+
+        <a href="incidents.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Incident History</span>
+        </a>
+
+        <a href="reports.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports</span>
+        </a>
+
+        <a href="settings.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+
+        <a href="index.html" class="nav-link nav-link-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Project ID: <strong>FTM_SM_03_03</strong></div>
+        <div>Main ID: <strong>FTM_MP_03</strong></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title">Live Monitoring</h1>
+          
+          <span class="demo-pill" title="Showing simulated telemetry and alerts">Demo Mode</span>
+          
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-clock" id="liveClock">--</div>
+
+          <div class="notif-wrapper">
+            <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge " id="notifBadge">3</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div style="padding:18px;text-align:center;color:var(--fg-text-subtle);font-size:12.5px;">Loading notifications...</div>
+              </div>
+              <div style="padding:8px 14px;border-top:1px solid var(--fg-border);background:#FAFBF9;font-size:11px;color:var(--fg-text-subtle);">
+                WhatsApp API: Demo placeholder (no live messages sent).
+              </div>
+            </div>
+          </div>
+
+          <div class="officer-profile">
+            
+            <div class="officer-avatar">DR</div>
+            <div class="officer-meta">
+              <div class="officer-name">Dr. Kavitha Raman</div>
+              <div class="officer-role">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        
+          
+        
+
+        
+<div class="section-toolbar">
+  <div class="filter-bar">
+    <label for="unitSelector" class="form-label" style="margin:0;">Monitoring Unit:</label>
+    <select id="unitSelector" class="form-control">
+      
+      <option value="FG-UNIT-001" selected>
+        FG-UNIT-001 — Dhimbam Ghat Corridor (Active)
+      </option>
+      
+      <option value="FG-UNIT-002" >
+        FG-UNIT-002 — Bannari Highway Edge (Active)
+      </option>
+      
+      <option value="FG-UNIT-003" >
+        FG-UNIT-003 — Thalavady Agricultural Edge (Active)
+      </option>
+      
+      <option value="FG-UNIT-004" >
+        FG-UNIT-004 — Hasanur Waterhole Trail (Active)
+      </option>
+      
+      <option value="FG-UNIT-005" >
+        FG-UNIT-005 — Bhavanisagar South Post (Maintenance)
+      </option>
+      
+      <option value="FG-UNIT-006" >
+        FG-UNIT-006 — Germalam Plateau Gate (Offline)
+      </option>
+      
+    </select>
+    <button type="button" class="btn btn-secondary btn-sm" id="refreshFeedBtn">Refresh Feed</button>
+  </div>
+  <span class="badge badge-warning">Simulated Camera Feed • Demo Mode</span>
+</div>
+
+<div class="grid-main-side mb-18">
+  <!-- Main Camera Feed Viewport -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title" id="feedUnitTitle">Loading unit...</h2>
+        <p class="card-subtitle" id="feedUnitLocation">--</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge badge-grey" id="feedLiveBadge">--</span>
+        <button type="button" class="btn btn-primary btn-sm" id="viewSnapshotBtn">View Detection Snapshot</button>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="camera-viewport" id="cameraViewport">
+        <img id="feedImage" src="static/images/camera-clear-boundary.png" alt="Simulated forest boundary camera feed">
+
+        <div class="camera-top-overlay">
+          <span class="cam-chip live" id="camStatusChip">LIVE • DEMO</span>
+          <span class="cam-chip sim" id="camModeChip">SIMULATED FOOTAGE</span>
+        </div>
+
+        <div class="detection-bbox" id="detectionBbox">
+          <span class="bbox-label" id="bboxLabel">Elephant 0.0%</span>
+        </div>
+
+        <div class="offline-banner-overlay" id="offlineOverlay">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:8px;"><path d="M1 1l22 22"/><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M23 7l-7 5 7 5V7z"/></svg>
+          <div style="font-size:15px;font-weight:600;">Camera Offline</div>
+          <div style="font-size:12.5px;color:#D1D5DB;margin-top:4px;">No heartbeat received from Raspberry Pi 5 monitoring unit.</div>
+        </div>
+
+        <div class="camera-bottom-overlay">
+          <span class="cam-chip mono" id="camUnitStamp">--</span>
+          <span class="cam-chip mono" id="camTimeStamp">--</span>
+        </div>
+      </div>
+
+      <div class="info-banner info mt-12">
+        <strong>Hardware Integration Ready:</strong> Prepared for live Raspberry Pi 5 Low-Light IR camera relay via <span class="mono">POST /api/device/detection</span> and <span class="mono">POST /api/device/camera-feed</span>. Prototype uses clearly labelled sample wildlife images.
+      </div>
+    </div>
+  </div>
+
+  <!-- Unit Telemetry Panel -->
+  <div style="display:flex;flex-direction:column;gap:18px;">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Active Detection &amp; Unit Telemetry</h2>
+      </div>
+      <div class="card-body">
+        <div class="detail-list">
+          <div>
+            <div class="detail-label">Unique Unit ID</div>
+            <div class="detail-value mono" id="metaUnitId">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Camera Status</div>
+            <div class="detail-value" id="metaCameraStatus">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Detection Confidence</div>
+            <div class="detail-value" id="metaConfidence">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Detection Date &amp; Time</div>
+            <div class="detail-value" id="metaDetectedAt">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Battery Level</div>
+            <div class="detail-value" id="metaBattery">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Solar Status</div>
+            <div class="detail-value" id="metaSolar">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Connectivity</div>
+            <div class="detail-value" id="metaConnectivity">--</div>
+          </div>
+          <div>
+            <div class="detail-label">Edge AI Model</div>
+            <div class="detail-value" id="metaAiModel">--</div>
+          </div>
+        </div>
+
+        <div id="activeAlertLinkWrap" style="margin-top:16px;display:none;">
+          <a id="activeAlertLink" href="#" class="btn btn-outline-danger btn-sm" style="width:100%;">Review Linked Wildlife Alert</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Recent Detection Snapshots</h2>
+      </div>
+      <div class="card-body">
+        <div class="snapshot-grid" id="snapshotGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Snapshot Modal -->
+<div class="modal-backdrop" id="snapshotModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="snapshotModalTitle">Detection Snapshot</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('snapshotModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <img id="snapshotModalImg" src="" alt="Detection snapshot" style="width:100%;border-radius:6px;border:1px solid var(--fg-border);">
+      <div class="detail-list mt-12" id="snapshotModalMeta"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="FG.closeModal('snapshotModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="static/js/app.js"></script>
+  <script src="static/js/gh-pages-data.js"></script>
+<script src="static/js/gh-pages-shim.js"></script>
+  
+<script>
+  let currentFeed = null;
+
+  function openSnapshot(title, imgUrl, info) {
+    document.getElementById("snapshotModalTitle").textContent = title;
+    document.getElementById("snapshotModalImg").src = imgUrl;
+    document.getElementById("snapshotModalMeta").innerHTML = info;
+    FG.openModal("snapshotModal");
+  }
+
+  async function loadUnitFeed(unitId) {
+    try {
+      const data = await FG.apiFetch(`/api/monitoring/${encodeURIComponent(unitId)}`);
+      currentFeed = data;
+      const { unit, feed, snapshots } = data;
+
+      document.getElementById("feedUnitTitle").textContent = `${unit.unit_id} — ${unit.name}`;
+      document.getElementById("feedUnitLocation").textContent = unit.location;
+
+      const viewport = document.getElementById("cameraViewport");
+      const offlineOverlay = document.getElementById("offlineOverlay");
+      const bbox = document.getElementById("detectionBbox");
+      const liveBadge = document.getElementById("feedLiveBadge");
+      const statusChip = document.getElementById("camStatusChip");
+
+      document.getElementById("feedImage").src = feed.image_path;
+      document.getElementById("camUnitStamp").textContent = `${unit.unit_id} | ${unit.hardware_model}`;
+      document.getElementById("camTimeStamp").textContent = feed.detected_at || unit.last_communication || "--";
+      document.getElementById("camModeChip").textContent = `${feed.camera_mode.toUpperCase()} • SIMULATED`;
+
+      if (!feed.is_online) {
+        viewport.classList.add("offline");
+        offlineOverlay.classList.add("visible");
+        bbox.classList.remove("visible");
+        liveBadge.className = "badge badge-offline";
+        liveBadge.textContent = "Offline";
+        statusChip.className = "cam-chip offline";
+        statusChip.textContent = "OFFLINE";
+      } else {
+        viewport.classList.remove("offline");
+        offlineOverlay.classList.remove("visible");
+        liveBadge.className = "badge badge-active";
+        liveBadge.textContent = "Live (Simulated)";
+        statusChip.className = "cam-chip live";
+        statusChip.textContent = "LIVE • DEMO";
+
+        if (feed.has_detection) {
+          bbox.style.left = `${feed.bbox.x}%`;
+          bbox.style.top = `${feed.bbox.y}%`;
+          bbox.style.width = `${feed.bbox.w}%`;
+          bbox.style.height = `${feed.bbox.h}%`;
+          document.getElementById("bboxLabel").textContent = `${feed.species} • ${Number(feed.confidence).toFixed(1)}%`;
+          bbox.classList.add("visible");
+        } else {
+          bbox.classList.remove("visible");
+        }
+      }
+
+      document.getElementById("metaUnitId").textContent = unit.unit_id;
+      document.getElementById("metaCameraStatus").innerHTML = `<span class="badge ${FG.statusBadgeClass(unit.camera_status)}">${FG.escapeHtml(unit.camera_status)}</span>`;
+      document.getElementById("metaConfidence").textContent = feed.has_detection ? `${Number(feed.confidence).toFixed(1)}% (Elephant)` : "No active detection";
+      document.getElementById("metaDetectedAt").textContent = feed.detected_at || "No recent detection";
+      document.getElementById("metaBattery").textContent = `${unit.battery_pct}% (LiFePO4)`;
+      document.getElementById("metaSolar").textContent = unit.solar_status;
+      document.getElementById("metaConnectivity").textContent = unit.connectivity_status;
+      document.getElementById("metaAiModel").textContent = unit.ai_model;
+
+      const linkWrap = document.getElementById("activeAlertLinkWrap");
+      if (feed.active_alert) {
+        linkWrap.style.display = "block";
+        document.getElementById("activeAlertLink").href = `alerts.html?alert=${encodeURIComponent(feed.active_alert.alert_id)}`;
+        document.getElementById("activeAlertLink").textContent = `Review Active Alert ${feed.active_alert.alert_id}`;
+      } else {
+        linkWrap.style.display = "none";
+      }
+
+      const snapGrid = document.getElementById("snapshotGrid");
+      if (!snapshots.length) {
+        snapGrid.innerHTML = `<div class="form-hint" style="grid-column:1/-1;">No snapshots available for this unit.</div>`;
+      } else {
+        snapGrid.innerHTML = snapshots
+          .map(
+            (s) => `
+            <div class="snapshot-card" data-code="${FG.escapeHtml(s.event_code)}" data-img="${FG.escapeHtml(s.image_path)}" data-conf="${Number(s.confidence).toFixed(1)}" data-time="${FG.escapeHtml(s.detected_at)}" data-mode="${FG.escapeHtml(s.camera_mode)}">
+              <img src="${FG.escapeHtml(s.image_path)}" alt="${FG.escapeHtml(s.event_code)}">
+              <div class="snapshot-meta">
+                <strong>${Number(s.confidence).toFixed(1)}%</strong> • ${FG.escapeHtml(s.camera_mode)}<br>
+                <span>${FG.escapeHtml(s.detected_at.slice(5, 16))}</span>
+              </div>
+            </div>`
+          )
+          .join("");
+        snapGrid.querySelectorAll(".snapshot-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            openSnapshot(
+              `Snapshot ${card.dataset.code} (Simulated)`,
+              card.dataset.img,
+              `<div><div class="detail-label">Confidence</div><div class="detail-value">${card.dataset.conf}%</div></div>
+               <div><div class="detail-label">Camera Mode</div><div class="detail-value">${FG.escapeHtml(card.dataset.mode)}</div></div>
+               <div><div class="detail-label">Timestamp</div><div class="detail-value">${FG.escapeHtml(card.dataset.time)}</div></div>
+               <div><div class="detail-label">Unit ID</div><div class="detail-value mono">${FG.escapeHtml(unit.unit_id)}</div></div>`
+            );
+          });
+        });
+      }
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const selector = document.getElementById("unitSelector");
+    if (selector.value) loadUnitFeed(selector.value);
+
+    selector.addEventListener("change", () => loadUnitFeed(selector.value));
+    document.getElementById("refreshFeedBtn").addEventListener("click", () => {
+      loadUnitFeed(selector.value);
+      FG.toast("Camera feed refreshed.");
+    });
+    document.getElementById("viewSnapshotBtn").addEventListener("click", () => {
+      if (!currentFeed) return;
+      const { unit, feed } = currentFeed;
+      openSnapshot(
+        `Latest Snapshot — ${unit.unit_id}`,
+        feed.snapshot_url,
+        `<div><div class="detail-label">Location</div><div class="detail-value">${FG.escapeHtml(unit.location)}</div></div>
+         <div><div class="detail-label">Confidence</div><div class="detail-value">${feed.confidence ? Number(feed.confidence).toFixed(1) + "%" : "N/A"}</div></div>
+         <div><div class="detail-label">Timestamp</div><div class="detail-value">${FG.escapeHtml(feed.detected_at || "--")}</div></div>
+         <div><div class="detail-label">Notice</div><div class="detail-value">Simulated Demo Image</div></div>`
+      );
+    });
+  });
+</script>
+
+</body>
+</html>

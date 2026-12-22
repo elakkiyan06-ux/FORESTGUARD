@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — FORESTGUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="static/images/forestguard-logo.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+  
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="static/images/forestguard-logo.svg" alt="FORESTGUARD logo">
+        <div>
+          <div class="brand-title">FORESTGUARD</div>
+          <div class="brand-sub">Early Warning System</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-label">Monitoring</div>
+
+        <a href="dashboard.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="monitoring.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Live Monitoring</span>
+        </a>
+
+        <a href="map.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Forest Boundary Map</span>
+        </a>
+
+        <a href="alerts.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Wildlife Alerts</span>
+        </a>
+
+        <div class="nav-section-label">Operations</div>
+
+        <a href="devices.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+          <span>Device Management</span>
+        </a>
+
+        <a href="incidents.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Incident History</span>
+        </a>
+
+        <a href="reports.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports</span>
+        </a>
+
+        <a href="settings.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+
+        <a href="index.html" class="nav-link nav-link-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Project ID: <strong>FTM_SM_03_03</strong></div>
+        <div>Main ID: <strong>FTM_MP_03</strong></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title">Dashboard</h1>
+          
+          <span class="demo-pill" title="Showing simulated telemetry and alerts">Demo Mode</span>
+          
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-clock" id="liveClock">--</div>
+
+          <div class="notif-wrapper">
+            <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge " id="notifBadge">3</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div style="padding:18px;text-align:center;color:var(--fg-text-subtle);font-size:12.5px;">Loading notifications...</div>
+              </div>
+              <div style="padding:8px 14px;border-top:1px solid var(--fg-border);background:#FAFBF9;font-size:11px;color:var(--fg-text-subtle);">
+                WhatsApp API: Demo placeholder (no live messages sent).
+              </div>
+            </div>
+          </div>
+
+          <div class="officer-profile">
+            
+            <div class="officer-avatar">DR</div>
+            <div class="officer-meta">
+              <div class="officer-name">Dr. Kavitha Raman</div>
+              <div class="officer-role">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        
+          
+        
+
+        
+<div class="section-toolbar">
+  <div class="info-banner demo" style="flex:1;min-width:260px;">
+    <strong>Demo Mode Active:</strong> Displaying simulated monitoring data for 6 boundary units until physical Raspberry Pi 5 units are connected.
+  </div>
+  
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button type="button" class="btn btn-primary" id="simulateDetectionBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Simulate Elephant Detection
+    </button>
+  </div>
+  
+</div>
+
+<!-- Six Summary KPI Cards -->
+<section class="kpi-grid" aria-label="Dashboard summary metrics">
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Total Monitoring Units</span>
+      <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiTotalUnits">6</div>
+    <div class="form-hint">Deployed boundary units</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Active Units</span>
+      <span class="kpi-icon active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiActiveUnits">4</div>
+    <div class="form-hint">Reporting normally</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Elephant Detections Today</span>
+      <span class="kpi-icon warning"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiDetectionsToday">3</div>
+    <div class="form-hint">AI camera events today</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Active Wildlife Alerts</span>
+      <span class="kpi-icon critical"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiActiveAlerts">3</div>
+    <div class="form-hint">Unresolved alerts</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Average Battery Level</span>
+      <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiAvgBattery">64%</div>
+    <div class="form-hint">LiFePO4 solar fleet avg</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Offline Units</span>
+      <span class="kpi-icon grey"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiOfflineUnits">1</div>
+    <div class="form-hint">Attention required</div>
+  </div>
+</section>
+
+<!-- Row 1: Trend Chart & Forest Boundary Map Preview -->
+<section class="grid-main-side mb-18">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Elephant Detection Trend (Last 7 Days)</h2>
+        <p class="card-subtitle">Daily AI-confirmed boundary detections across all sectors</p>
+      </div>
+      <a href="reports.html" class="btn btn-secondary btn-sm">Full Reports</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Sathyamangalam Tiger Reserve — Satellite Map</h2>
+        <p class="card-subtitle">Simulated sector marker positions</p>
+      </div>
+      <a href="map.html" class="btn btn-secondary btn-sm">Open Map</a>
+    </div>
+    <div id="dashboardMap" class="map-preview"></div>
+    <div style="padding:10px 14px;border-top:1px solid var(--fg-border);">
+      <div class="map-legend">
+        <span class="legend-item"><span class="legend-dot green"></span>Active</span>
+        <span class="legend-item"><span class="legend-dot red"></span>Elephant Detected</span>
+        <span class="legend-item"><span class="legend-dot yellow"></span>Maintenance</span>
+        <span class="legend-item"><span class="legend-dot grey"></span>Offline</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Row 2: Recent Wildlife Alerts & Monitoring Unit Status -->
+<section class="grid-main-side mb-18">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Recent Wildlife Alerts</h2>
+        <p class="card-subtitle">Latest elephant detections requiring awareness or action</p>
+      </div>
+      <a href="alerts.html" class="btn btn-secondary btn-sm">Manage Alerts</a>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Alert ID</th>
+            <th>Location</th>
+            <th>Confidence</th>
+            <th>Severity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="recentAlertsBody">
+          
+          <tr class="row-critical">
+            <td>
+              <a href="alerts.html?alert=ALT-2026-1042" class="mono" style="font-weight:600;">ALT-2026-1042</a>
+              <div class="form-hint">FG-UNIT-001</div>
+            </td>
+            <td>
+              <div>Sector A — Dhimbam Forest Border, Sathyamangalam</div>
+              <div class="form-hint">2026-12-22 20:00:08</div>
+            </td>
+            <td><strong>96.4%</strong></td>
+            <td><span class="badge badge-critical">Critical</span></td>
+            <td><span class="badge badge-new">New</span></td>
+          </tr>
+          
+          <tr class="">
+            <td>
+              <a href="alerts.html?alert=ALT-2026-1041" class="mono" style="font-weight:600;">ALT-2026-1041</a>
+              <div class="form-hint">FG-UNIT-003</div>
+            </td>
+            <td>
+              <div>Sector C — Thalavady Farm Perimeter, Sathyamangalam</div>
+              <div class="form-hint">2026-12-22 19:12:08</div>
+            </td>
+            <td><strong>92.8%</strong></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td><span class="badge badge-acknowledged">Acknowledged</span></td>
+          </tr>
+          
+          <tr class="">
+            <td>
+              <a href="alerts.html?alert=ALT-2026-1040" class="mono" style="font-weight:600;">ALT-2026-1040</a>
+              <div class="form-hint">FG-UNIT-002</div>
+            </td>
+            <td>
+              <div>Sector B — Bannari Elephant Crossing, Sathyamangalam</div>
+              <div class="form-hint">2026-12-22 17:09:08</div>
+            </td>
+            <td><strong>89.5%</strong></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td><span class="badge badge-under-investigation">Under Investigation</span></td>
+          </tr>
+          
+          <tr class="">
+            <td>
+              <a href="alerts.html?alert=ALT-2026-1039" class="mono" style="font-weight:600;">ALT-2026-1039</a>
+              <div class="form-hint">FG-UNIT-004</div>
+            </td>
+            <td>
+              <div>Sector D — Hasanur Reserve Trail, Sathyamangalam</div>
+              <div class="form-hint">2026-12-21 19:34:08</div>
+            </td>
+            <td><strong>94.1%</strong></td>
+            <td><span class="badge badge-critical">Critical</span></td>
+            <td><span class="badge badge-resolved">Resolved</span></td>
+          </tr>
+          
+          <tr class="">
+            <td>
+              <a href="alerts.html?alert=ALT-2026-1038" class="mono" style="font-weight:600;">ALT-2026-1038</a>
+              <div class="form-hint">FG-UNIT-001</div>
+            </td>
+            <td>
+              <div>Sector A — Dhimbam Forest Border, Sathyamangalam</div>
+              <div class="form-hint">2026-12-21 16:44:08</div>
+            </td>
+            <td><strong>88.2%</strong></td>
+            <td><span class="badge badge-medium">Medium</span></td>
+            <td><span class="badge badge-resolved">Resolved</span></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Monitoring Unit Status</h2>
+        <p class="card-subtitle">Live health snapshot of 6 boundary units</p>
+      </div>
+      <a href="devices.html" class="btn btn-secondary btn-sm">All Devices</a>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Battery</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>
+              <a href="devices.html?unit=FG-UNIT-001" style="font-weight:600;color:var(--fg-text);">FG-UNIT-001</a>
+              <div class="form-hint">Dhimbam Ghat Corridor</div>
+            </td>
+            <td>
+              <div class="battery-meter">
+                <div class="battery-bar">
+                  <div class="battery-fill " style="width:88%;"></div>
+                </div>
+                <span class="mono">88%</span>
+              </div>
+            </td>
+            <td>
+              
+                <span class="badge badge-critical">Alert Active</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>
+              <a href="devices.html?unit=FG-UNIT-002" style="font-weight:600;color:var(--fg-text);">FG-UNIT-002</a>
+              <div class="form-hint">Bannari Highway Edge</div>
+            </td>
+            <td>
+              <div class="battery-meter">
+                <div class="battery-bar">
+                  <div class="battery-fill " style="width:92%;"></div>
+                </div>
+                <span class="mono">92%</span>
+              </div>
+            </td>
+            <td>
+              
+                <span class="badge badge-critical">Alert Active</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>
+              <a href="devices.html?unit=FG-UNIT-003" style="font-weight:600;color:var(--fg-text);">FG-UNIT-003</a>
+              <div class="form-hint">Thalavady Agricultural Edge</div>
+            </td>
+            <td>
+              <div class="battery-meter">
+                <div class="battery-bar">
+                  <div class="battery-fill " style="width:76%;"></div>
+                </div>
+                <span class="mono">76%</span>
+              </div>
+            </td>
+            <td>
+              
+                <span class="badge badge-critical">Alert Active</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>
+              <a href="devices.html?unit=FG-UNIT-004" style="font-weight:600;color:var(--fg-text);">FG-UNIT-004</a>
+              <div class="form-hint">Hasanur Waterhole Trail</div>
+            </td>
+            <td>
+              <div class="battery-meter">
+                <div class="battery-bar">
+                  <div class="battery-fill " style="width:81%;"></div>
+                </div>
+                <span class="mono">81%</span>
+              </div>
+            </td>
+            <td>
+              
+                <span class="badge badge-active">Active</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>
+              <a href="devices.html?unit=FG-UNIT-005" style="font-weight:600;color:var(--fg-text);">FG-UNIT-005</a>
+              <div class="form-hint">Bhavanisagar South Post</div>
+            </td>
+            <td>
+              <div class="battery-meter">
+                <div class="battery-bar">
+                  <div class="battery-fill warn" style="width:34%;"></div>
+                </div>
+                <span class="mono">34%</span>
+              </div>
+            </td>
+            <td>
+              
+                <span class="badge badge-maintenance">Maintenance</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>
+              <a href="devices.html?unit=FG-UNIT-006" style="font-weight:600;color:var(--fg-text);">FG-UNIT-006</a>
+              <div class="form-hint">Germalam Plateau Gate</div>
+            </td>
+            <td>
+              <div class="battery-meter">
+                <div class="battery-bar">
+                  <div class="battery-fill low" style="width:12%;"></div>
+                </div>
+                <span class="mono">12%</span>
+              </div>
+            </td>
+            <td>
+              
+                <span class="badge badge-offline">Offline</span>
+              
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Row 3: Recent System Activities -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Recent System Activities</h2>
+      <p class="card-subtitle">Audit log of detections, officer actions, and connectivity events</p>
+    </div>
+  </div>
+  <div class="card-body compact">
+    <ul class="activity-list">
+      
+      <li class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <div class="activity-text"><strong>Dr. Kavitha Raman</strong> — Administrator signed into monitoring console.</div>
+          <div class="activity-meta">Login • 2026-12-22 20:14:12</div>
+        </div>
+      </li>
+      
+      <li class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <div class="activity-text"><strong>Arjun Nair</strong> — Marked incident INC-2026-0086 as Resolved (response time: 8 mins).</div>
+          <div class="activity-meta">Incident Closed • FG-UNIT-004 • 2026-12-21 20:09:08</div>
+        </div>
+      </li>
+      
+      <li class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <div class="activity-text"><strong>System Monitor</strong> — Low solar charge and degraded lens score reported at Bhavanisagar South Post.</div>
+          <div class="activity-meta">Maintenance • FG-UNIT-005 • 2026-12-21 19:14:08</div>
+        </div>
+      </li>
+      
+      <li class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <div class="activity-text"><strong>System Monitor</strong> — No heartbeat received from Germalam Plateau Gate. Status set to Offline.</div>
+          <div class="activity-meta">Connectivity • FG-UNIT-006 • 2026-12-21 15:24:08</div>
+        </div>
+      </li>
+      
+      <li class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <div class="activity-text"><strong>Meera Rajendran</strong> — Moved alert ALT-2026-1040 to Under Investigation.</div>
+          <div class="activity-meta">Investigation • FG-UNIT-002 • 2026-12-22 17:24:08</div>
+        </div>
+      </li>
+      
+      <li class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <div class="activity-text"><strong>Suresh Kumar</strong> — Acknowledged alert ALT-2026-1041 and dispatched boundary patrol.</div>
+          <div class="activity-meta">Alert Action • FG-UNIT-003 • 2026-12-22 19:24:08</div>
+        </div>
+      </li>
+      
+    </ul>
+  </div>
+</section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="static/js/app.js"></script>
+  <script src="static/js/gh-pages-data.js"></script>
+<script src="static/js/gh-pages-shim.js"></script>
+  
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  let trendChartInstance = null;
+  let previewMap = null;
+  let previewMarkers = null;
+
+  function markerColor(status) {
+    if (status === "detected") return "#DC2626";
+    if (status === "maintenance") return "#D97706";
+    if (status === "offline") return "#6B7280";
+    return "#16A34A";
+  }
+
+  async function loadDashboardData() {
+    try {
+      const [summary, unitData] = await Promise.all([
+        FG.apiFetch("/api/dashboard/summary"),
+        FG.apiFetch("/api/units"),
+      ]);
+
+      document.getElementById("kpiTotalUnits").textContent = summary.kpis.total_units;
+      document.getElementById("kpiActiveUnits").textContent = summary.kpis.active_units;
+      document.getElementById("kpiDetectionsToday").textContent = summary.kpis.detections_today;
+      document.getElementById("kpiActiveAlerts").textContent = summary.kpis.active_alerts;
+      document.getElementById("kpiAvgBattery").textContent = summary.kpis.avg_battery + "%";
+      document.getElementById("kpiOfflineUnits").textContent = summary.kpis.offline_units;
+
+      const ctx = document.getElementById("trendChart");
+      if (ctx) {
+        if (trendChartInstance) trendChartInstance.destroy();
+        trendChartInstance = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: summary.trend.labels,
+            datasets: [{
+              label: "Elephant Detections",
+              data: summary.trend.values,
+              borderColor: "#245C3A",
+              backgroundColor: "rgba(36, 92, 58, 0.10)",
+              borderWidth: 2,
+              tension: 0.3,
+              fill: true,
+              pointBackgroundColor: "#245C3A",
+              pointRadius: 4,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#EEF1EE" } },
+              x: { grid: { display: false } },
+            },
+          },
+        });
+      }
+
+      if (!previewMap) {
+        previewMap = L.map("dashboardMap", { scrollWheelZoom: false }).setView([11.615, 77.115], 11);
+        L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          {
+            attribution: "Tiles &copy; Esri",
+            maxZoom: 18,
+          }
+        ).addTo(previewMap);
+        L.tileLayer(
+          "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+          {
+            maxZoom: 18,
+          }
+        ).addTo(previewMap);
+        previewMarkers = L.layerGroup().addTo(previewMap);
+      }
+
+      previewMarkers.clearLayers();
+      unitData.units.forEach((u) => {
+        L.circleMarker([u.latitude, u.longitude], {
+          radius: 8,
+          fillColor: markerColor(u.marker_status),
+          color: "#FFFFFF",
+          weight: 2,
+          fillOpacity: 0.95,
+        })
+          .bindPopup(`<strong>${FG.escapeHtml(u.unit_id)}</strong><br>${FG.escapeHtml(u.name)}<br>Battery: ${u.battery_pct}%`)
+          .addTo(previewMarkers);
+      });
+    } catch (err) {
+      console.error("Dashboard load error:", err);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadDashboardData();
+
+    const simBtn = document.getElementById("simulateDetectionBtn");
+    if (simBtn) {
+      simBtn.addEventListener("click", async () => {
+        simBtn.disabled = true;
+        simBtn.textContent = "Simulating...";
+        try {
+          const res = await FG.apiFetch("/api/demo/simulate-detection", { method: "POST", body: JSON.stringify({}) });
+          FG.toast(`${res.message} (${res.alert_id})`, "warning");
+          FG.refreshNotifications();
+          setTimeout(() => window.location.reload(), 900);
+        } catch (err) {
+          FG.toast(err.message, "error");
+          simBtn.disabled = false;
+          simBtn.textContent = "Simulate Elephant Detection";
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

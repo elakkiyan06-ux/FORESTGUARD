@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — FORESTGUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="static/images/forestguard-logo.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <div class="login-page">
+    <!-- Left Visual Panel -->
+    <section class="login-visual">
+      <div class="login-visual-badge">
+        <span>Forest Boundary Early Warning Cell</span>
+      </div>
+
+      <div>
+        <h2>Protecting Communities &amp; Elephant Corridors</h2>
+        <p>
+          Centralized command dashboard for solar-powered Raspberry Pi 5 monitoring units deployed along forest boundaries, agricultural edges, and village corridors.
+        </p>
+      </div>
+
+      <div class="login-visual-footer">
+        <span>Project ID: <strong>FTM_SM_03_03</strong></span>
+        <span>Main Project: <strong>FTM_MP_03</strong></span>
+        <span>Demo Mode Ready</span>
+      </div>
+    </section>
+
+    <!-- Right Sign-In Form -->
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="login-brand">
+          <img src="static/images/forestguard-logo.svg" alt="FORESTGUARD logo">
+          <div>
+            <h1>FORESTGUARD</h1>
+            <p>AI-Based Elephant Detection &amp; Early Warning System</p>
+          </div>
+        </div>
+
+        <h2 style="margin:0 0 6px;font-size:18px;font-weight:600;">Officer Sign In</h2>
+        <p style="margin:0 0 20px;font-size:13px;color:var(--fg-text-muted);">
+          Forest boundary monitoring console. Select your assigned role to continue.
+        </p>
+
+        
+
+        
+          
+        
+
+        <form method="POST" action="/login?next=" id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="identifier">Email or Username</label>
+            <input
+              type="text"
+              class="form-control"
+              id="identifier"
+              name="identifier"
+              value=""
+              placeholder="officer@forestguard.gov or officer"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-field">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                style="padding-right:58px;"
+                required
+              >
+              <button type="button" class="password-toggle" id="togglePassword">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="role">Role</label>
+            <select class="form-control" id="role" name="role" required>
+              <option value="Forest Officer" selected>Forest Officer</option>
+              <option value="Administrator" >Administrator</option>
+            </select>
+          </div>
+
+          <div id="clientError" class="info-banner error" style="display:none;margin-bottom:14px;"></div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:10px;">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <!-- Hackathon Demo Credentials -->
+        <div class="demo-creds">
+          <div class="demo-creds-title">Hackathon Demo Credentials (Simulated Mode)</div>
+          <div class="demo-cred-row">
+            <div>
+              <strong>Forest Officer</strong><br>
+              <span class="mono">officer@forestguard.gov</span> / <span class="mono">Officer@2026</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-fill-user="officer@forestguard.gov" data-fill-pass="Officer@2026" data-fill-role="Forest Officer">Fill</button>
+          </div>
+          <div class="demo-cred-row">
+            <div>
+              <strong>Administrator</strong> (incl. Demo Simulator)<br>
+              <span class="mono">admin@forestguard.gov</span> / <span class="mono">Admin@2026</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-fill-user="admin@forestguard.gov" data-fill-pass="Admin@2026" data-fill-role="Administrator">Fill</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const pwdInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("togglePassword");
+    toggleBtn.addEventListener("click", () => {
+      const showing = pwdInput.type === "text";
+      pwdInput.type = showing ? "password" : "text";
+      toggleBtn.textContent = showing ? "Show" : "Hide";
+    });
+
+    document.querySelectorAll("[data-fill-user]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("identifier").value = btn.getAttribute("data-fill-user");
+        pwdInput.value = btn.getAttribute("data-fill-pass");
+        document.getElementById("role").value = btn.getAttribute("data-fill-role");
+        document.getElementById("clientError").style.display = "none";
+      });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      const idVal = document.getElementById("identifier").value.trim();
+      const pwVal = pwdInput.value;
+      const errBox = document.getElementById("clientError");
+      if (!idVal || !pwVal) {
+        e.preventDefault();
+        errBox.textContent = "Please enter both your email/username and password.";
+        errBox.style.display = "flex";
+      } else {
+        errBox.style.display = "none";
+      }
+    });
+  </script>
+  <script src="static/js/gh-pages-data.js"></script>
+<script src="static/js/gh-pages-shim.js"></script>
+</body>
+</html>

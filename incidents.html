@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident History — FORESTGUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="static/images/forestguard-logo.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+  
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="static/images/forestguard-logo.svg" alt="FORESTGUARD logo">
+        <div>
+          <div class="brand-title">FORESTGUARD</div>
+          <div class="brand-sub">Early Warning System</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-label">Monitoring</div>
+
+        <a href="dashboard.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="monitoring.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Live Monitoring</span>
+        </a>
+
+        <a href="map.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Forest Boundary Map</span>
+        </a>
+
+        <a href="alerts.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Wildlife Alerts</span>
+        </a>
+
+        <div class="nav-section-label">Operations</div>
+
+        <a href="devices.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+          <span>Device Management</span>
+        </a>
+
+        <a href="incidents.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Incident History</span>
+        </a>
+
+        <a href="reports.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Reports</span>
+        </a>
+
+        <a href="settings.html" class="nav-link ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+
+        <a href="index.html" class="nav-link nav-link-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Project ID: <strong>FTM_SM_03_03</strong></div>
+        <div>Main ID: <strong>FTM_MP_03</strong></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title">Incident History</h1>
+          
+          <span class="demo-pill" title="Showing simulated telemetry and alerts">Demo Mode</span>
+          
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-clock" id="liveClock">--</div>
+
+          <div class="notif-wrapper">
+            <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge " id="notifBadge">3</span>
+            </button>
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <span>Notifications</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div style="padding:18px;text-align:center;color:var(--fg-text-subtle);font-size:12.5px;">Loading notifications...</div>
+              </div>
+              <div style="padding:8px 14px;border-top:1px solid var(--fg-border);background:#FAFBF9;font-size:11px;color:var(--fg-text-subtle);">
+                WhatsApp API: Demo placeholder (no live messages sent).
+              </div>
+            </div>
+          </div>
+
+          <div class="officer-profile">
+            
+            <div class="officer-avatar">DR</div>
+            <div class="officer-meta">
+              <div class="officer-name">Dr. Kavitha Raman</div>
+              <div class="officer-role">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        
+          
+        
+
+        
+<div class="card mb-18">
+  <div class="card-body compact">
+    <div class="filter-bar">
+      <input type="search" id="incSearch" class="form-control search-input" placeholder="Search Incident ID, Unit ID, location, or officer...">
+      <select id="incStatus" class="form-control">
+        <option value="All">All Statuses</option>
+        <option value="Resolved">Resolved</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Pending Review">Pending Review</option>
+      </select>
+      <input type="date" id="incDateFrom" class="form-control" title="From date">
+      <input type="date" id="incDateTo" class="form-control" title="To date">
+      <button type="button" class="btn btn-secondary btn-sm" id="incResetBtn">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Elephant Conflict Incident Records</h2>
+      <p class="card-subtitle">Complete searchable archive of boundary detections, response times, and resolutions.</p>
+    </div>
+    <a href="#export-csv" class="btn btn-secondary btn-sm">Export CSV</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Incident ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Unit ID</th>
+          <th>Location</th>
+          <th>Confidence</th>
+          <th>Assigned Officer</th>
+          <th>Response Time</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="incidentsBody">
+        <tr><td colspan="10" style="text-align:center;padding:24px;color:var(--fg-text-muted);">Loading incident history...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <div id="paginationInfo">Showing 0 records</div>
+    <div class="pagination-controls">
+      <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn">Previous</button>
+      <span id="pageLabel" style="font-weight:600;padding:0 6px;">1 / 1</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- Incident Detail Modal -->
+<div class="modal-backdrop" id="incidentModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="incidentModalTitle">Incident Details</h3>
+      <button type="button" class="modal-close" onclick="FG.closeModal('incidentModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="incidentModalBody"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="FG.closeModal('incidentModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="static/js/app.js"></script>
+  <script src="static/js/gh-pages-data.js"></script>
+<script src="static/js/gh-pages-shim.js"></script>
+  
+<script>
+  let currentPage = 1;
+  let totalPages = 1;
+
+  async function loadIncidents(page = 1) {
+    currentPage = page;
+    const params = new URLSearchParams({
+      q: document.getElementById("incSearch").value.trim(),
+      status: document.getElementById("incStatus").value,
+      date_from: document.getElementById("incDateFrom").value,
+      date_to: document.getElementById("incDateTo").value,
+      page: String(page),
+      per_page: "8",
+    });
+
+    try {
+      const data = await FG.apiFetch(`/api/incidents?${params.toString()}`);
+      const rows = data.incidents || [];
+      const p = data.pagination;
+      totalPages = p.total_pages;
+
+      document.getElementById("paginationInfo").textContent = `Showing ${rows.length} of ${p.total} incident record${p.total === 1 ? "" : "s"}`;
+      document.getElementById("pageLabel").textContent = `${p.page} / ${p.total_pages}`;
+      document.getElementById("prevPageBtn").disabled = p.page <= 1;
+      document.getElementById("nextPageBtn").disabled = p.page >= p.total_pages;
+
+      const tbody = document.getElementById("incidentsBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--fg-text-muted);">No incidents match the selected filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map(
+          (i) => `
+          <tr>
+            <td class="mono" style="font-weight:600;">${FG.escapeHtml(i.incident_id)}</td>
+            <td style="white-space:nowrap;">${FG.escapeHtml(i.detection_date)}</td>
+            <td class="mono" style="white-space:nowrap;">${FG.escapeHtml(i.detection_time)}</td>
+            <td class="mono">${FG.escapeHtml(i.unit_id)}</td>
+            <td>${FG.escapeHtml(i.location)}</td>
+            <td><strong>${Number(i.confidence).toFixed(1)}%</strong></td>
+            <td>${FG.escapeHtml(i.assigned_officer_name || "Unassigned")}</td>
+            <td>${i.response_time_mins !== null ? `${i.response_time_mins} mins` : "Pending"}</td>
+            <td><span class="badge ${FG.statusBadgeClass(i.resolution_status)}">${FG.escapeHtml(i.resolution_status)}</span></td>
+            <td><button type="button" class="btn btn-secondary btn-sm" onclick="viewIncident('${FG.escapeHtml(i.incident_id)}')">View Incident</button></td>
+          </tr>`
+        )
+        .join("");
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  async function viewIncident(incidentId) {
+    try {
+      const { incident } = await FG.apiFetch(`/api/incidents/${encodeURIComponent(incidentId)}`);
+      document.getElementById("incidentModalTitle").textContent = `Incident ${incident.incident_id}`;
+      const imgBlock = incident.image_path
+        ? `<img src="${FG.escapeHtml(incident.image_path)}" alt="Incident snapshot" style="width:100%;max-height:260px;object-fit:cover;border-radius:6px;border:1px solid var(--fg-border);margin-bottom:14px;">`
+        : "";
+      document.getElementById("incidentModalBody").innerHTML = `
+        ${imgBlock}
+        <div class="detail-list">
+          <div><div class="detail-label">Incident ID</div><div class="detail-value mono">${FG.escapeHtml(incident.incident_id)}</div></div>
+          <div><div class="detail-label">Linked Alert</div><div class="detail-value mono">${FG.escapeHtml(incident.alert_id || "Archived")}</div></div>
+          <div><div class="detail-label">Monitoring Unit</div><div class="detail-value mono">${FG.escapeHtml(incident.unit_id)}</div></div>
+          <div><div class="detail-label">Detection Date &amp; Time</div><div class="detail-value">${FG.escapeHtml(incident.detection_date)} ${FG.escapeHtml(incident.detection_time)}</div></div>
+          <div><div class="detail-label">Location</div><div class="detail-value">${FG.escapeHtml(incident.location)}</div></div>
+          <div><div class="detail-label">AI Confidence</div><div class="detail-value">${Number(incident.confidence).toFixed(1)}%</div></div>
+          <div><div class="detail-label">Assigned Officer</div><div class="detail-value">${FG.escapeHtml(incident.assigned_officer_name || "Unassigned")}</div></div>
+          <div><div class="detail-label">Response Time</div><div class="detail-value">${incident.response_time_mins !== null ? incident.response_time_mins + " minutes" : "Pending"}</div></div>
+          <div><div class="detail-label">Resolution Status</div><div class="detail-value"><span class="badge ${FG.statusBadgeClass(incident.resolution_status)}">${FG.escapeHtml(incident.resolution_status)}</span></div></div>
+          <div><div class="detail-label">Data Source</div><div class="detail-value">${incident.is_simulated ? "Demo Mode (Simulated)" : "Live Hardware Unit"}</div></div>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:#F9FAF9;border:1px solid var(--fg-border);border-radius:6px;">
+          <div class="detail-label" style="margin-bottom:4px;">Outcome &amp; Field Notes</div>
+          <div style="font-size:13px;color:var(--fg-text);">${FG.escapeHtml(incident.outcome_notes || "No additional notes recorded.")}</div>
+        </div>
+      `;
+      FG.openModal("incidentModal");
+    } catch (err) {
+      FG.toast(err.message, "error");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadIncidents(1);
+
+    ["incSearch", "incStatus", "incDateFrom", "incDateTo"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => loadIncidents(1));
+      document.getElementById(id).addEventListener("change", () => loadIncidents(1));
+    });
+    document.getElementById("incResetBtn").addEventListener("click", () => {
+      document.getElementById("incSearch").value = "";
+      document.getElementById("incStatus").value = "All";
+      document.getElementById("incDateFrom").value = "";
+      document.getElementById("incDateTo").value = "";
+      loadIncidents(1);
+    });
+    document.getElementById("prevPageBtn").addEventListener("click", () => {
+      if (currentPage > 1) loadIncidents(currentPage - 1);
+    });
+    document.getElementById("nextPageBtn").addEventListener("click", () => {
+      if (currentPage < totalPages) loadIncidents(currentPage + 1);
+    });
+  });
+</script>
+
+</body>
+</html>
